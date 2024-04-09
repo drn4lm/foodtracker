@@ -129,9 +129,9 @@ public class Menu {
                 String userChoice = scan.next();
                 // calls most or least functions from data depending on input
                 if (userChoice.equalsIgnoreCase("m")) {
-                    Data.choiceNineMost();
+                    System.out.println(Data.choiceNineMost());
                 } else if (userChoice.equalsIgnoreCase("l")) {
-                    Data.choiceNineLeast();
+                    System.out.println(Data.choiceNineLeast());
                 } else {
                     System.out.println("Invalid input!");
                 }

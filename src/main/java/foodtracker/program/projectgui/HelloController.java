@@ -13,16 +13,19 @@ public class HelloController extends Data {
 
     // variables
     @FXML
-    private RadioButton addFood, selectFood, addRecipe, selectRecipe, addIngr, removeIngr; // selection buttons
+    private RadioButton addFood, selectFood, addRecipe, selectRecipe, addIngr, removeIngr, solid, liquid; // selection buttons
 
     @FXML
-    private TextField foodAddItem, calories, recipeName, ingrName, ounces, changeCalories; //input boxes
+    private TextField foodAddItem, calories, recipeName, ingrName, ounces, changeCalories, ingrName2; //input boxes
 
     @FXML
     private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
 
     @FXML
-    private Label status, foodItemList, foodItemOutput;
+    private ChoiceBox<String> selectRecipeItem;
+
+    @FXML
+    private Label status, foodItemList, foodItemOutput, recipeOutput;
 
     @FXML
     private Label status2;
@@ -32,12 +35,15 @@ public class HelloController extends Data {
         ToggleGroup foodSelect = new ToggleGroup();
         ToggleGroup recipeSelect = new ToggleGroup();
         ToggleGroup ingrSelect = new ToggleGroup();
+        ToggleGroup type = new ToggleGroup();
         addFood.setToggleGroup(foodSelect);
         selectFood.setToggleGroup(foodSelect);
         addRecipe.setToggleGroup(recipeSelect);
         selectRecipe.setToggleGroup(recipeSelect);
         addIngr.setToggleGroup(ingrSelect);
-        addIngr.setToggleGroup(ingrSelect);
+        removeIngr.setToggleGroup(ingrSelect);
+        solid.setToggleGroup(type);
+        liquid.setToggleGroup(type);
     }
 
     @FXML
@@ -98,15 +104,66 @@ public class HelloController extends Data {
         if (addRecipe.isSelected()) {
             Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<Ingredient>());
             recipes.add(newRecipe);
-            status2.setText("Success! ");
+            selectRecipeItem.getItems().add(recipeName.getText());
+            status2.setText("Success!");
         }
     }
 
     @FXML
     void addIngredient() {
-        if (addIngr.isSelected()) {
-
+        if (selectRecipe.isSelected()) {
+            Ingredient temp = null;
+            String name = selectRecipeItem.getValue();
+            if (addIngr.isSelected()) {
+                if (solid.isSelected()) {
+                     temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.SOLID);
+                } else if (liquid.isSelected()) {
+                     temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.LIQUID);
+                }
+                for (Recipe r: recipes) {
+                    if (r.getRecipeName().equals(name)) {
+                        r.getIngredients().add(temp);
+                        status2.setText("Successfully added!");
+                    }
+                }
+            }
         }
+    }
+
+    @FXML
+    void removeIngredient() {
+        if (selectRecipe.isSelected()) {
+            Ingredient temp = null;
+            String name = selectRecipeItem.getValue();
+            if (removeIngr.isSelected()) {
+                if (solid.isSelected()) {
+                    temp = new Ingredient(ingrName2.getText(), Integer.parseInt(ounces.getText()), FoodType.SOLID);
+                } else if (liquid.isSelected()) {
+                    temp = new Ingredient(ingrName2.getText(), Integer.parseInt(ounces.getText()), FoodType.LIQUID);
+                }
+                for (Recipe r: recipes) {
+                    if (r.getRecipeName().equals(name)) {
+                        r.getIngredients().remove(temp);
+                        status2.setText("Successfully removed!");
+                    }
+                }
+            }
+        }
+    }
+
+    @FXML
+    void printIngredients() {
+        recipeOutput.setText(recipes.toString());
+    }
+
+    @FXML
+    void leastDry() {
+        recipeOutput.setText(choiceNineLeast());
+    }
+
+    @FXML
+    void mostDry() {
+        recipeOutput.setText(choiceNineMost());
     }
 
     // uses platform.exit() to close out of the program when the quit option is chosen in file

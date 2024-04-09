@@ -243,7 +243,7 @@ public class Data {
      * Compares the amount of dry ingredients between recipes
      * Finds the recipe with the most dry ingredients
      */
-    public static void choiceNineMost() {
+    public static String choiceNineMost() {
         HashMap<String, Integer> dryIngredient= new HashMap<>(); //create a new ingredient arraylist for dry ingredients
         for (int i = 0; i < recipes.size(); i++) {
             int numDry = 0; //amount of dry ingredients
@@ -257,7 +257,7 @@ public class Data {
         }
 
         String highest = Collections.max(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the highest numDry
-        System.out.println("The least dry recipe is " + highest + ".");
+        return highest;
     }
 
     /**
@@ -266,7 +266,7 @@ public class Data {
      * Compares the amount of dry ingredients between recipes
      * Finds the recipe with the least dry ingredients
      */
-    public static void choiceNineLeast() {
+    public static String choiceNineLeast() {
         HashMap<String, Integer> dryIngredient= new HashMap<>();
         for (int i = 0; i < recipes.size(); i++) {
             int numDry = 0;
@@ -280,7 +280,7 @@ public class Data {
         }
 
         String lowest = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the lowest numDry
-        System.out.println("The most dry recipe is " + lowest + ".");
+        return lowest;
     }
     /**
      * @param minAmount

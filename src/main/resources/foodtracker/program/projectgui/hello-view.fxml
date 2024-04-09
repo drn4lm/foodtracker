@@ -101,7 +101,7 @@
                                     <Font name="Elephant" size="18.0" />
                                  </font>
                               </Label>
-                              <ChoiceBox layoutX="18.0" layoutY="212.0" prefWidth="150.0" />
+                              <ChoiceBox fx:id="selectRecipeItem" layoutX="18.0" layoutY="212.0" prefWidth="150.0" />
                               <Label layoutX="13.0" layoutY="70.0" prefHeight="23.0" prefWidth="115.0" text="Recipe Name: ">
                                  <font>
                                     <Font name="Elephant" size="15.0" />
@@ -131,16 +131,16 @@
                                     <Font name="Elephant" size="15.0" />
                                  </font>
                               </Label>
-                              <TextField layoutX="26.0" layoutY="86.0" />
-                              <Button layoutX="52.0" layoutY="165.0" mnemonicParsing="false" text="Add Ingredient" />
+                              <TextField fx:id="ingrName" layoutX="26.0" layoutY="86.0" />
+                              <Button layoutX="52.0" layoutY="165.0" mnemonicParsing="false" onAction="#addIngredient" text="Add Ingredient" />
                               <Label layoutX="25.0" layoutY="111.0" prefHeight="23.0" prefWidth="113.0" text="Ounces to add:">
                                  <font>
                                     <Font name="Elephant" size="15.0" />
                                  </font>
                               </Label>
-                              <TextField layoutX="138.0" layoutY="110.0" prefHeight="25.0" prefWidth="37.0" />
-                              <RadioButton layoutX="41.0" layoutY="142.0" mnemonicParsing="false" text="Solid" />
-                              <RadioButton layoutX="106.0" layoutY="142.0" mnemonicParsing="false" text="Liquid" />
+                              <TextField fx:id="ounces" layoutX="138.0" layoutY="110.0" prefHeight="25.0" prefWidth="37.0" />
+                              <RadioButton fx:id="solid" layoutX="41.0" layoutY="142.0" mnemonicParsing="false" text="Solid" />
+                              <RadioButton fx:id="liquid" layoutX="106.0" layoutY="142.0" mnemonicParsing="false" text="Liquid" />
                               <Label layoutX="20.0" layoutY="210.0" prefHeight="23.0" prefWidth="202.0" text="Remove an Ingredient">
                                  <font>
                                     <Font name="Elephant" size="18.0" />
@@ -151,12 +151,12 @@
                                     <Font name="Elephant" size="15.0" />
                                  </font>
                               </Label>
-                              <TextField layoutX="21.0" layoutY="262.0" />
-                              <Button layoutX="37.0" layoutY="294.0" mnemonicParsing="false" text="Remove Ingredient" />
-                              <Button layoutX="229.0" layoutY="69.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="161.0" text="Print Recipes' Ingredients" wrapText="true" />
+                              <TextField fx:id="ingrName2" layoutX="21.0" layoutY="262.0" />
+                              <Button layoutX="37.0" layoutY="294.0" mnemonicParsing="false" onAction="#removeIngredient" text="Remove Ingredient" />
+                              <Button layoutX="229.0" layoutY="69.0" mnemonicParsing="false" onAction="#printIngredients" prefHeight="25.0" prefWidth="161.0" text="Print Recipes' Ingredients" wrapText="true" />
                               <Button layoutX="240.0" layoutY="117.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Least Dry Recipe" wrapText="true" />
                               <Button layoutX="240.0" layoutY="158.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Most Dry Recipe" wrapText="true" />
-                              <Label layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
+                              <Label fx:id="recipeOutput" layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
                                  <font>
                                     <Font name="Elephant" size="18.0" />
                                  </font>

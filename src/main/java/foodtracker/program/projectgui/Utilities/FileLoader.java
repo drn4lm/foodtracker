@@ -1,8 +1,7 @@
 package foodtracker.program.projectgui.Utilities;
 
 import foodtracker.program.projectgui.Objects.*;
-import  foodtracker.program.projectgui.Program.Data;
-import foodtracker.program.projectgui.Objects.Ingredient;
+import foodtracker.program.projectgui.Program.Data;
 
 import java.io.File;
 import java.io.IOException;
@@ -19,34 +18,68 @@ public class FileLoader {
      */
     public static Data load(File file) {
         Data data = new Data();
-        ArrayList<ArrayList<String>> list = new ArrayList<>();
+        String[] foodsTemp = null;
+        String[] recipesTemp = null;
         try {
             Scanner sc = new Scanner(file);
+            Scanner fc = new Scanner(file);
+            ArrayList<String> foodList = new ArrayList<>();
+            ArrayList<String> recipeList = new ArrayList<>();
             while (sc.hasNextLine()) { //checks if the file has another line to read
-                String[] str = sc.nextLine().split("\\s+"); //split the contents of the file into a String array
-                ArrayList<String> temp = new ArrayList<>();
-                for (int i = 0; i < str.length; i++) {
-                    temp.add(str[i]); //convert from array to arraylist
+                String line = sc.nextLine().trim();
+                if (line.equals("Food Items")) {
+                    while (sc.hasNextLine()) {
+                        String foodItemLine = sc.nextLine().trim();
+                        if (foodItemLine.equals("Recipes")) {
+                            break;
+                        }
+                        foodList.add(foodItemLine);
+                    }
                 }
-                list.add(temp);
             }
+            while (fc.hasNextLine()) {
+                String line = fc.nextLine().trim();
+                if (line.equals("Recipes")) {
+                    while (fc.hasNextLine()) {
+                        String recipeLine = fc.nextLine().trim();
+                        recipeList.add(recipeLine);
+                    }
+                }
+            }
+            foodsTemp = foodList.toArray(new String[0]);
+            recipesTemp = recipeList.toArray(new String[0]);
+
+            fc.close();
             sc.close();
         } catch (IOException ioe) {
             return null;
         }
-        for (int i = 1; i < list.size() - 1; i++) { //scans through the arraylist
-            if (list.get(i).size() == 1) {
-                ArrayList<Ingredient> ingredients = new ArrayList<>(); //initialize ingredient arraylist
-                int j = i + 1;
-                while(list.get(j).size() == 3) {
-                    Ingredient ingr = new Ingredient(list.get(j).get(0), Integer.parseInt(list.get(j).get(1)), FoodType.valueOf(list.get(j).get(2))); //initialize ingredient object and add contents
-                    ingredients.add(ingr);
-                    j++;
+        for (int i = 0; i < foodsTemp.length; i++) {
+            String[] foods = foodsTemp[i].split(",\\s*");
+            FoodItem newFood = new FoodItem(foods[0], Integer.parseInt(foods[1]));
+            Data.getFoodItems().add(newFood);
+        }
+        for (int z = 0; z < recipesTemp.length; z++) {
+            if (!recipesTemp[z].contains(",")) {
+                ArrayList<Ingredient> ingrList = new ArrayList<>();
+                for (int j = z+1; j < recipesTemp.length; j++) {
+                    while (recipesTemp[j].contains(",")) {
+                        String[] ingr = recipesTemp[j].split(",\\s*");
+                        if (ingr[2].equals("SOLID")) {
+                            Ingredient newIngr = new Ingredient(ingr[0], Integer.parseInt(ingr[1]), FoodType.SOLID);
+                            ingrList.add(newIngr);
+                        }
+                        else if (ingr[2].equals("LIQUID")) {
+                            Ingredient newIngr = new Ingredient(ingr[0], Integer.parseInt(ingr[1]), FoodType.LIQUID);
+                            ingrList.add(newIngr);
+                        }
+                        if (!recipesTemp[z].contains(",")) {
+                            break;
+                        }
+                    }
                 }
-                Recipe recipe = new Recipe(list.get(i).getFirst(), ingredients); //initialize recipe object and add contents of ingredient and the recipe name
-            }
-            else if (list.get(i).size() == 2) {
-                FoodItem foodItem = new FoodItem(list.get(i).getFirst(), Integer.parseInt(list.get(i).get(1))); //initialize fooditem object and add contents
+                Recipe newRecipe = new Recipe(recipesTemp[z], ingrList);
+                Data.getRecipes().add(newRecipe);
             }
         }
         return data;

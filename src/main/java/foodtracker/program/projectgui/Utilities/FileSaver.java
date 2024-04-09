@@ -25,7 +25,7 @@ public class FileSaver extends Data {
             for (Recipe recipes: Data.getRecipes()) { //for items in FoodTracker.Program.Objects.Recipe arraylist
                 fw.write(String.format("%s%n", recipes.getRecipeName())); //format the recipe name into fw.write
                 for (Ingredient ingredient: recipes.getIngredients()) { //for items in FoodTracker.Program.Objects.Ingredient arraylist
-                    fw.write(ingredient.getName() + " , " + ingredient.getAmount() + " , " + ingredient.getType() + "\n"); //format all ingredients into fw.write
+                    fw.write(ingredient.getName() + " , " + ingredient.getAmount() + ", " + ingredient.getType() + "\n"); //format all ingredients into fw.write
                 }
             }
         } catch (IOException ioe) {

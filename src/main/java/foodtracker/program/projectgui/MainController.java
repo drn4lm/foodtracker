@@ -123,13 +123,18 @@ public class MainController extends Data {
         }
     }
 
+    /**
+     * Creates a new recipe with the name given in the textfield
+     * Adds it to the recipes list and the display list
+     */
     @FXML
     void addRecipe() {
         if (addRecipe.isSelected()) {
+            // creates a new recipe object with a blank ingredient list to be added to
             Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<>());
             recipes.add(newRecipe);
             selectRecipeItem.getItems().add(recipeName.getText());
-            status2.setText("Success!");
+            status2.setText("Success!"); // success message
         }
     }
 

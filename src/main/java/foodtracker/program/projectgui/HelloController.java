@@ -16,7 +16,7 @@ public class HelloController extends Data {
     private RadioButton addFood, selectFood, addRecipe, selectRecipe, addIngr, removeIngr; // selection buttons
 
     @FXML
-    private TextField foodAddItem, calories, recipeName, ingrName, ounces; //input boxes
+    private TextField foodAddItem, calories, recipeName, ingrName, ounces, changeCalories; //input boxes
 
     @FXML
     private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
@@ -74,6 +74,11 @@ public class HelloController extends Data {
     public void printAvgCalories() {
         foodItemOutput.setText("Average Calories: " + (Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size()));
         status.setText("Success!");
+    }
+
+    @FXML
+    public void changeCals() {
+
     }
 
     @FXML

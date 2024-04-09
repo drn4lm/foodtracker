@@ -295,6 +295,10 @@ public class MainController extends Data {
         Platform.exit();
     }
 
+    /**
+     * Helper method to print out all fooditems in a clean format
+     * @return the text of all foodItem info
+     */
     private String printFoodItems() {
         String text = "";
         for (FoodItem I: foodItems) {
@@ -303,6 +307,10 @@ public class MainController extends Data {
         return text;
     }
 
+    /**
+     * Helper method to print out all recipes
+     * @return the text of all recipe info
+     */
     private String printRecipes() {
         String text = "";
         for (Recipe I: recipes) {

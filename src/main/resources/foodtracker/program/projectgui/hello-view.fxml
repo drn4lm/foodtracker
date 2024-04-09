@@ -46,7 +46,7 @@
                         <Font name="Elephant" size="20.0" />
                      </font>
                   </Label>
-                  <ChoiceBox layoutX="33.0" layoutY="246.0" prefWidth="150.0" />
+                  <ChoiceBox fx:id="selectFoodItem" layoutX="33.0" layoutY="246.0" prefWidth="150.0" />
                   <Button layoutX="237.0" layoutY="63.0" mnemonicParsing="false" text="Remove Food Item" />
                   <Label layoutX="254.0" layoutY="30.0" prefHeight="30.0" prefWidth="82.0" text="Options">
                      <font>

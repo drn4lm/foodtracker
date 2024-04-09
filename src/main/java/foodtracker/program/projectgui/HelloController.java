@@ -39,11 +39,14 @@ public class HelloController extends Data {
 
     @FXML
     public void addFood() {
+        System.out.println(addFood.isSelected());
         if (addFood.isSelected()) {
             FoodItem temp = new FoodItem(foodAddItem.getText(), Integer.parseInt(calories.getText()));
             foodItems.add(temp);
             selectFoodItem.getItems().add(temp.getName());
             status.setText("Success!");
+        } else {
+            status.setText("Failed!");
         }
     }
 

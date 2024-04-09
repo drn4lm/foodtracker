@@ -61,7 +61,7 @@ public class MainController extends Data {
             foodItems.add(temp);
             selectFoodItem.getItems().add(temp.getName());
             status.setText("Successfully added!");
-            foodItemList.setText(foodItems.toString()); // updates the list of foodItems with the updated arraylist
+            foodItemList.setText(printFoodItems()); // updates the list of foodItems with the updated arraylist
         } else {
             status.setText("Failed!");
         }
@@ -78,7 +78,7 @@ public class MainController extends Data {
             choiceThree(name);
             selectFoodItem.getItems().remove(name);
             status.setText("Successfully removed!"); // success message
-            foodItemList.setText(foodItems.toString()); // updates the visible list
+            foodItemList.setText(printFoodItems()); // updates the visible list
 
         } else { // error message if called without the button selected
             status.setText("Failed!");
@@ -124,7 +124,7 @@ public class MainController extends Data {
                 }
             }
             status.setText("Success!");
-            foodItemList.setText(foodItems.toString()); // updates the foodItem in the displayed list with the new calorie amount
+            foodItemList.setText(printFoodItems()); // updates the foodItem in the displayed list with the new calorie amount
         }
     }
 
@@ -214,7 +214,7 @@ public class MainController extends Data {
     // sets the recipe display to the toString function of the recipes list
     @FXML
     void printIngredients() {
-        recipeOutput.setText( recipes.toString());
+        recipeOutput.setText(printRecipes());
     }
 
 
@@ -252,7 +252,7 @@ public class MainController extends Data {
         }
         // uses the fileloader with the file chosen as the parameter, then sets the status to a success message
         FileLoader.load(file);
-        foodItemList.setText(foodItems.toString());
+        foodItemList.setText(printFoodItems());
         selectFoodItem.getItems().removeAll();
         selectRecipeItem.getItems().removeAll();
         for (FoodItem I: foodItems) {
@@ -293,5 +293,21 @@ public class MainController extends Data {
     @FXML
     void quit() {
         Platform.exit();
+    }
+
+    private String printFoodItems() {
+        String text = "";
+        for (FoodItem I: foodItems) {
+            text += I.toString();
+        }
+        return text;
+    }
+
+    private String printRecipes() {
+        String text = "";
+        for (Recipe I: recipes) {
+            text += I.toString();
+        }
+        return text;
     }
 }

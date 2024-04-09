@@ -98,7 +98,7 @@ public class HelloController extends Data {
         if (addRecipe.isSelected()) {
             Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<Ingredient>());
             recipes.add(newRecipe);
-            status2.setText("Success!");
+            status2.setText("Success! ");
         }
     }
 

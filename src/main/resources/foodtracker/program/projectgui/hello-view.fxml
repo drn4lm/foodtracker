@@ -3,9 +3,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.Tab?>
@@ -15,179 +12,164 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MenuController">
-   <children>
-      <MenuBar layoutY="2.0" prefHeight="25.0" prefWidth="600.0">
-         <menus>
-            <Menu mnemonicParsing="false" text="File">
-               <items>
-                  <MenuItem mnemonicParsing="false" text="Save to File" />
-                  <MenuItem mnemonicParsing="false" text="Load from file" />
-                  <MenuItem mnemonicParsing="false" text="Quit" />
-               </items>
-            </Menu>
-         </menus>
-      </MenuBar>
-      <TabPane layoutY="27.0" prefHeight="380.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
-         <tabs>
-            <Tab text="Food Items">
-               <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <Label layoutX="34.0" layoutY="29.0" prefHeight="30.0" prefWidth="163.0" text="Add Food Item">
-                           <font>
-                              <Font name="Elephant" size="20.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="33.0" layoutY="58.0" prefHeight="23.0" prefWidth="152.0" text="Food Item Name: ">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
-                        <TextField fx:id="foodAddItem" layoutX="33.0" layoutY="81.0" />
-                        <Button layoutX="59.0" layoutY="151.0" mnemonicParsing="false" onAction="#addFood" text="Create Item" />
-                        <Label layoutX="34.0" layoutY="118.0" prefHeight="23.0" prefWidth="113.0" text="# Of Calories:">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
-                        <TextField fx:id="calories" layoutX="147.0" layoutY="117.0" prefHeight="25.0" prefWidth="37.0" />
-                        <Label layoutX="400.0" layoutY="29.0" prefHeight="30.0" prefWidth="189.0" text="List of Food Items">
-                           <font>
-                              <Font name="Elephant" size="20.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="34.0" layoutY="210.0" prefHeight="30.0" prefWidth="174.0" text="Select Food Item">
-                           <font>
-                              <Font name="Elephant" size="20.0" />
-                           </font>
-                        </Label>
-                        <ChoiceBox layoutX="33.0" layoutY="246.0" prefWidth="150.0" />
-                        <Button layoutX="237.0" layoutY="63.0" mnemonicParsing="false" text="Remove Food Item" />
-                        <Label layoutX="254.0" layoutY="30.0" prefHeight="30.0" prefWidth="82.0" text="Options">
-                           <font>
-                              <Font name="Elephant" size="20.0" />
-                           </font>
-                        </Label>
-                        <Button layoutX="237.0" layoutY="111.0" mnemonicParsing="false" text="Print Total Calories" />
-                        <Button layoutX="219.0" layoutY="158.0" mnemonicParsing="false" text="Average Calories per Item" />
-                        <Label layoutX="197.0" layoutY="257.0" prefHeight="74.0" prefWidth="197.0">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="208.0" layoutY="196.0" prefHeight="23.0" prefWidth="174.0" text="Change  # Of Calories:">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
-                        <TextField layoutX="220.0" layoutY="219.0" prefHeight="25.0" prefWidth="37.0" />
-                        <Button layoutX="269.0" layoutY="219.0" mnemonicParsing="false" text="Change Calories" />
-                        <Label fx:id="status" layoutX="55.0" layoutY="307.0" prefHeight="25.0" prefWidth="83.0" text="Error Message" />
-                        <RadioButton fx:id="addFood" layoutX="14.0" layoutY="36.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="foodItem" />
-                           </toggleGroup>
-                        </RadioButton>
-                        <RadioButton fx:id="selectFood" layoutX="14.0" layoutY="217.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" toggleGroup="$foodItem" />
-                        <Label layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </AnchorPane>
-               </content>
-            </Tab>
-            <Tab text="Recipes">
-               <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <SplitPane dividerPositions="0.29797979797979796" prefHeight="349.0" prefWidth="600.0">
-                           <items>
-                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="347.0" prefWidth="254.0">
-                                 <children>
-                                    <Label layoutX="29.0" layoutY="174.0" prefHeight="30.0" prefWidth="142.0" text="Select Recipe">
-                                       <font>
-                                          <Font name="Elephant" size="20.0" />
-                                       </font>
-                                    </Label>
-                                    <Label layoutX="25.0" layoutY="30.0" prefHeight="23.0" prefWidth="162.0" text="Add New Recipe">
-                                       <font>
-                                          <Font name="Elephant" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <ChoiceBox layoutX="18.0" layoutY="212.0" prefWidth="150.0" />
-                                    <Label layoutX="13.0" layoutY="70.0" prefHeight="23.0" prefWidth="115.0" text="Recipe Name: ">
-                                       <font>
-                                          <Font name="Elephant" size="15.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField layoutX="13.0" layoutY="93.0" />
-                                    <Button layoutX="48.0" layoutY="129.0" mnemonicParsing="false" text="Create Recipe" />
-                                    <Label layoutX="46.0" layoutY="321.0" prefHeight="25.0" prefWidth="83.0" text="Error Message" />
-                                    <RadioButton fx:id="addRecipe" layoutX="8.0" layoutY="33.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
-                                    <RadioButton fx:id="selectRecipe" layoutX="5.0" layoutY="181.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
-                                 </children>
-                              </AnchorPane>
-                              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="347.0" prefWidth="401.0">
-                                 <children>
-                                    <Label layoutX="168.0" layoutY="6.0" prefHeight="30.0" prefWidth="82.0" text="Options">
-                                       <font>
-                                          <Font name="Elephant" size="20.0" />
-                                       </font>
-                                    </Label>
-                                    <Label layoutX="27.0" layoutY="40.0" prefHeight="12.0" prefWidth="169.0" text="Add an Ingredient">
-                                       <font>
-                                          <Font name="Elephant" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label layoutX="26.0" layoutY="63.0" prefHeight="23.0" prefWidth="147.0" text="Ingredient Name: ">
-                                       <font>
-                                          <Font name="Elephant" size="15.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField layoutX="26.0" layoutY="86.0" />
-                                    <Button layoutX="52.0" layoutY="165.0" mnemonicParsing="false" text="Add Ingredient" />
-                                    <Label layoutX="25.0" layoutY="111.0" prefHeight="23.0" prefWidth="113.0" text="Ounces to add:">
-                                       <font>
-                                          <Font name="Elephant" size="15.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField layoutX="138.0" layoutY="110.0" prefHeight="25.0" prefWidth="37.0" />
-                                    <RadioButton layoutX="41.0" layoutY="142.0" mnemonicParsing="false" text="Solid" />
-                                    <RadioButton layoutX="106.0" layoutY="142.0" mnemonicParsing="false" text="Liquid" />
-                                    <Label layoutX="20.0" layoutY="210.0" prefHeight="23.0" prefWidth="202.0" text="Remove an Ingredient">
-                                       <font>
-                                          <Font name="Elephant" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label layoutX="21.0" layoutY="239.0" prefHeight="23.0" prefWidth="147.0" text="Ingredient Name: ">
-                                       <font>
-                                          <Font name="Elephant" size="15.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField layoutX="21.0" layoutY="262.0" />
-                                    <Button layoutX="37.0" layoutY="294.0" mnemonicParsing="false" text="Remove Ingredient" />
-                                    <Button layoutX="229.0" layoutY="69.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="161.0" text="Print Recipes' Ingredients" wrapText="true" />
-                                    <Button layoutX="240.0" layoutY="117.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Least Dry Recipe" wrapText="true" />
-                                    <Button layoutX="240.0" layoutY="158.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Most Dry Recipe" wrapText="true" />
-                                    <Label layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
-                                       <font>
-                                          <Font name="Elephant" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <RadioButton fx:id="addIngr" layoutX="6.0" layoutY="43.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
-                                    <RadioButton fx:id="removeIngr" layoutX="1.0" layoutY="213.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
-                                 </children>
-                              </AnchorPane>
-                           </items>
-                        </SplitPane>
-                     </children>
-                  </AnchorPane>
-               </content>
-            </Tab>
-         </tabs>
-      </TabPane>
-   </children>
-</AnchorPane>
+<TabPane prefHeight="380.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="foodtracker.program.projectgui.HelloController">
+   <tabs>
+      <Tab text="Food Items">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <Label layoutX="34.0" layoutY="29.0" prefHeight="30.0" prefWidth="163.0" text="Add Food Item">
+                     <font>
+                        <Font name="Elephant" size="20.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="33.0" layoutY="58.0" prefHeight="23.0" prefWidth="152.0" text="Food Item Name: ">
+                     <font>
+                        <Font name="Elephant" size="15.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="foodAddItem" layoutX="33.0" layoutY="81.0" />
+                  <Button layoutX="59.0" layoutY="151.0" mnemonicParsing="false" onAction="#addFood" text="Create Item" />
+                  <Label layoutX="34.0" layoutY="118.0" prefHeight="23.0" prefWidth="113.0" text="# Of Calories:">
+                     <font>
+                        <Font name="Elephant" size="15.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="calories" layoutX="147.0" layoutY="117.0" prefHeight="25.0" prefWidth="37.0" />
+                  <Label layoutX="400.0" layoutY="29.0" prefHeight="30.0" prefWidth="189.0" text="List of Food Items">
+                     <font>
+                        <Font name="Elephant" size="20.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="34.0" layoutY="210.0" prefHeight="30.0" prefWidth="174.0" text="Select Food Item">
+                     <font>
+                        <Font name="Elephant" size="20.0" />
+                     </font>
+                  </Label>
+                  <ChoiceBox layoutX="33.0" layoutY="246.0" prefWidth="150.0" />
+                  <Button layoutX="237.0" layoutY="63.0" mnemonicParsing="false" text="Remove Food Item" />
+                  <Label layoutX="254.0" layoutY="30.0" prefHeight="30.0" prefWidth="82.0" text="Options">
+                     <font>
+                        <Font name="Elephant" size="20.0" />
+                     </font>
+                  </Label>
+                  <Button layoutX="237.0" layoutY="111.0" mnemonicParsing="false" text="Print Total Calories" />
+                  <Button layoutX="219.0" layoutY="158.0" mnemonicParsing="false" text="Average Calories per Item" />
+                  <Label layoutX="197.0" layoutY="257.0" prefHeight="74.0" prefWidth="197.0">
+                     <font>
+                        <Font name="Elephant" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="208.0" layoutY="196.0" prefHeight="23.0" prefWidth="174.0" text="Change  # Of Calories:">
+                     <font>
+                        <Font name="Elephant" size="15.0" />
+                     </font>
+                  </Label>
+                  <TextField layoutX="220.0" layoutY="219.0" prefHeight="25.0" prefWidth="37.0" />
+                  <Button layoutX="269.0" layoutY="219.0" mnemonicParsing="false" text="Change Calories" />
+                  <Label fx:id="status" layoutX="55.0" layoutY="307.0" prefHeight="25.0" prefWidth="83.0" text="Error Message" />
+                  <RadioButton fx:id="addFood" layoutX="14.0" layoutY="36.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="foodItem" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="selectFood" layoutX="14.0" layoutY="217.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" toggleGroup="$foodItem" />
+                  <Label layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
+                     <font>
+                        <Font name="Elephant" size="15.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab text="Recipes">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <SplitPane dividerPositions="0.29797979797979796" prefHeight="349.0" prefWidth="600.0">
+                     <items>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="347.0" prefWidth="254.0">
+                           <children>
+                              <Label layoutX="29.0" layoutY="174.0" prefHeight="30.0" prefWidth="142.0" text="Select Recipe">
+                                 <font>
+                                    <Font name="Elephant" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="25.0" layoutY="30.0" prefHeight="23.0" prefWidth="162.0" text="Add New Recipe">
+                                 <font>
+                                    <Font name="Elephant" size="18.0" />
+                                 </font>
+                              </Label>
+                              <ChoiceBox layoutX="18.0" layoutY="212.0" prefWidth="150.0" />
+                              <Label layoutX="13.0" layoutY="70.0" prefHeight="23.0" prefWidth="115.0" text="Recipe Name: ">
+                                 <font>
+                                    <Font name="Elephant" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField layoutX="13.0" layoutY="93.0" />
+                              <Button layoutX="48.0" layoutY="129.0" mnemonicParsing="false" text="Create Recipe" />
+                              <Label layoutX="46.0" layoutY="321.0" prefHeight="25.0" prefWidth="83.0" text="Error Message" />
+                              <RadioButton fx:id="addRecipe" layoutX="8.0" layoutY="33.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
+                              <RadioButton fx:id="selectRecipe" layoutX="5.0" layoutY="181.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="347.0" prefWidth="401.0">
+                           <children>
+                              <Label layoutX="168.0" layoutY="6.0" prefHeight="30.0" prefWidth="82.0" text="Options">
+                                 <font>
+                                    <Font name="Elephant" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="27.0" layoutY="40.0" prefHeight="12.0" prefWidth="169.0" text="Add an Ingredient">
+                                 <font>
+                                    <Font name="Elephant" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="26.0" layoutY="63.0" prefHeight="23.0" prefWidth="147.0" text="Ingredient Name: ">
+                                 <font>
+                                    <Font name="Elephant" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField layoutX="26.0" layoutY="86.0" />
+                              <Button layoutX="52.0" layoutY="165.0" mnemonicParsing="false" text="Add Ingredient" />
+                              <Label layoutX="25.0" layoutY="111.0" prefHeight="23.0" prefWidth="113.0" text="Ounces to add:">
+                                 <font>
+                                    <Font name="Elephant" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField layoutX="138.0" layoutY="110.0" prefHeight="25.0" prefWidth="37.0" />
+                              <RadioButton layoutX="41.0" layoutY="142.0" mnemonicParsing="false" text="Solid" />
+                              <RadioButton layoutX="106.0" layoutY="142.0" mnemonicParsing="false" text="Liquid" />
+                              <Label layoutX="20.0" layoutY="210.0" prefHeight="23.0" prefWidth="202.0" text="Remove an Ingredient">
+                                 <font>
+                                    <Font name="Elephant" size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label layoutX="21.0" layoutY="239.0" prefHeight="23.0" prefWidth="147.0" text="Ingredient Name: ">
+                                 <font>
+                                    <Font name="Elephant" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField layoutX="21.0" layoutY="262.0" />
+                              <Button layoutX="37.0" layoutY="294.0" mnemonicParsing="false" text="Remove Ingredient" />
+                              <Button layoutX="229.0" layoutY="69.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="161.0" text="Print Recipes' Ingredients" wrapText="true" />
+                              <Button layoutX="240.0" layoutY="117.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Least Dry Recipe" wrapText="true" />
+                              <Button layoutX="240.0" layoutY="158.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="140.0" text="Print Most Dry Recipe" wrapText="true" />
+                              <Label layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
+                                 <font>
+                                    <Font name="Elephant" size="18.0" />
+                                 </font>
+                              </Label>
+                              <RadioButton fx:id="addIngr" layoutX="6.0" layoutY="43.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
+                              <RadioButton fx:id="removeIngr" layoutX="1.0" layoutY="213.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />
+                           </children>
+                        </AnchorPane>
+                     </items>
+                  </SplitPane>
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>

@@ -1,14 +1,78 @@
 package foodtracker.program.projectgui;
 
+// imports
+import foodtracker.program.projectgui.Objects.*;
+import foodtracker.program.projectgui.Program.Data;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import java.util.ArrayList;
+import static foodtracker.program.projectgui.Program.Data.*;
 
-public class HelloController {
+public class HelloController extends Data {
+
+    // variables
     @FXML
-    private Label welcomeText;
+    private RadioButton addFood, selectFood, addRecipe, selectRecipe, addIngr, removeIngr; // selection buttons
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    private TextField foodAddItem, calories, recipeName, ingrName, ounces; //input boxes
+
+    @FXML
+    private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
+
+    @FXML
+    private Label status;
+
+    @FXML
+    public void initialize() {
+        ToggleGroup foodSelect = new ToggleGroup();
+        ToggleGroup recipeSelect = new ToggleGroup();
+        ToggleGroup ingrSelect = new ToggleGroup();
+        addFood.setToggleGroup(foodSelect);
+        selectFood.setToggleGroup(foodSelect);
+        addRecipe.setToggleGroup(recipeSelect);
+        selectRecipe.setToggleGroup(recipeSelect);
+        addIngr.setToggleGroup(ingrSelect);
+        addIngr.setToggleGroup(ingrSelect);
+    }
+
+    @FXML
+    public void addFood() {
+        if (addFood.isSelected()) {
+            FoodItem temp = new FoodItem(foodAddItem.getText(), Integer.parseInt(calories.getText()));
+            foodItems.add(temp);
+            selectFoodItem.getItems().add(temp.getName());
+            status.setText("Success!");
+        }
+    }
+
+    @FXML
+    public void removeFoodItem() {
+        if (selectFood.isSelected()) {
+            String name = selectFoodItem.getValue();
+            choiceThree(name);
+        }
+    }
+
+    @FXML
+    void addRecipe() {
+        if (addRecipe.isSelected()) {
+            Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<Ingredient>());
+            recipes.add(newRecipe);
+        }
+    }
+
+    @FXML
+    void addIngredient() {
+        if (addIngr.isSelected()) {
+
+        }
+    }
+
+    // uses platform.exit() to close out of the program when the quit option is chosen in file
+    @FXML
+    void quit() {
+        Platform.exit();
     }
 }

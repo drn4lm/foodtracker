@@ -156,7 +156,7 @@
                               <Button layoutX="229.0" layoutY="69.0" mnemonicParsing="false" onAction="#printIngredients" prefHeight="25.0" prefWidth="161.0" text="Print Recipes' Ingredients" wrapText="true" />
                               <Button layoutX="240.0" layoutY="117.0" mnemonicParsing="false" onAction="#leastDry" prefHeight="25.0" prefWidth="140.0" text="Print Least Dry Recipe" wrapText="true" />
                               <Button layoutX="240.0" layoutY="158.0" mnemonicParsing="false" onAction="#mostDry" prefHeight="25.0" prefWidth="140.0" text="Print Most Dry Recipe" wrapText="true" />
-                              <Label fx:id="recipeOutput" layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
+                              <Label fx:id="recipeOutput" alignment="TOP_LEFT" layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
                                  <font>
                                     <Font name="Elephant" size="18.0" />
                                  </font>

@@ -29,13 +29,17 @@ public class MainController extends Data {
     @FXML
     private Label status, status2, foodItemList, foodItemOutput, recipeOutput;
 
+    /**
+     * initalizes the toggle groups of all the buttons so that there can only be one selected at a time
+     * used to check if a button is pressed for inputs
+     */
     @FXML
     public void initialize() {
-        ToggleGroup foodSelect = new ToggleGroup();
+        ToggleGroup foodSelect = new ToggleGroup(); // creates new togglegroup
         ToggleGroup recipeSelect = new ToggleGroup();
         ToggleGroup ingrSelect = new ToggleGroup();
         ToggleGroup type = new ToggleGroup();
-        addFood.setToggleGroup(foodSelect);
+        addFood.setToggleGroup(foodSelect); // adds each radiobutton into a specific togglegroup
         selectFood.setToggleGroup(foodSelect);
         addRecipe.setToggleGroup(recipeSelect);
         selectRecipe.setToggleGroup(recipeSelect);
@@ -44,6 +48,7 @@ public class MainController extends Data {
         solid.setToggleGroup(type);
         liquid.setToggleGroup(type);
     }
+
 
     @FXML
     public void addFood() {

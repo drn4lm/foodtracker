@@ -60,12 +60,12 @@ public class FileLoader {
             Data.getFoodItems().add(newFood);
         }
         for (int z = 0; z < recipesTemp.length; z++) {
-            if (!recipesTemp[z].contains(",")) {
+            if (!recipesTemp[z].contains(",")) { //if line contains "," it is an ingredient
                 ArrayList<Ingredient> ingrList = new ArrayList<>();
                 for (int j = z+1; j < recipesTemp.length; j++) {
-                    while (recipesTemp[j].contains(",")) {
+                    while (recipesTemp[j].contains(",")) { //runs until a non ingredient is detected
                         String[] ingr = recipesTemp[j].split(",\\s*");
-                        if (ingr[2].equals("SOLID")) {
+                        if (ingr[2].equals("SOLID")) { //adds ingredient to arraylist
                             Ingredient newIngr = new Ingredient(ingr[0], Integer.parseInt(ingr[1]), FoodType.SOLID);
                             ingrList.add(newIngr);
                         }
@@ -78,7 +78,7 @@ public class FileLoader {
                         }
                     }
                 }
-                Recipe newRecipe = new Recipe(recipesTemp[z], ingrList);
+                Recipe newRecipe = new Recipe(recipesTemp[z], ingrList); //creates new Recipe
                 Data.getRecipes().add(newRecipe);
             }
         }

@@ -24,10 +24,10 @@ public class MainController extends Data {
     private TextField foodAddItem, calories, recipeName, ingrName, ounces, changeCalories, ingrName2; //input boxes
 
     @FXML
-    private ChoiceBox<String> selectFoodItem, selectRecipeItem; //drop down menu for fooditems;
+    private ChoiceBox<String> selectFoodItem, selectRecipeItem; //drop down menus
 
     @FXML
-    private Label status, status2, foodItemList, foodItemOutput, recipeOutput;
+    private Label status, status2, foodItemList, foodItemOutput, recipeOutput; //output fields
 
     /**
      * initalizes the toggle groups of all the buttons so that there can only be one selected at a time

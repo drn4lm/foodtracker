@@ -53,9 +53,9 @@
                         <Font name="Elephant" size="20.0" />
                      </font>
                   </Label>
-                  <Button layoutX="237.0" layoutY="111.0" mnemonicParsing="false" text="Print Total Calories" />
-                  <Button layoutX="219.0" layoutY="158.0" mnemonicParsing="false" text="Average Calories per Item" />
-                  <Label layoutX="197.0" layoutY="257.0" prefHeight="74.0" prefWidth="197.0">
+                  <Button layoutX="237.0" layoutY="111.0" mnemonicParsing="false" onAction="#printCalories" text="Print Total Calories" />
+                  <Button layoutX="219.0" layoutY="158.0" mnemonicParsing="false" onAction="#printAvgCalories" text="Average Calories per Item" />
+                  <Label fx:id="foodItemOutput" layoutX="197.0" layoutY="257.0" prefHeight="74.0" prefWidth="197.0">
                      <font>
                         <Font name="Elephant" size="15.0" />
                      </font>

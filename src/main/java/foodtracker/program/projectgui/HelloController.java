@@ -22,7 +22,7 @@ public class HelloController extends Data {
     private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
 
     @FXML
-    private Label status, foodItemList;
+    private Label status, foodItemList, foodItemOutput;
 
     @FXML
     public void initialize() {
@@ -62,6 +62,18 @@ public class HelloController extends Data {
         } else {
             status.setText("Failed!");
         }
+    }
+
+    @FXML
+    public void printCalories() {
+        foodItemOutput.setText("Calories: " + Data.getTotal(Data.getFoodItems()));
+        status.setText("Success!");
+    }
+
+    @FXML
+    public void printAvgCalories() {
+        foodItemOutput.setText("Average Calories: " + (Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size()));
+        status.setText("Success!");
     }
 
     @FXML

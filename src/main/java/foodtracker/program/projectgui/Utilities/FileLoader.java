@@ -21,7 +21,7 @@ public class FileLoader {
         String[] foodsTemp = null; //empty string arrays to store contents of .txt
         String[] recipesTemp = null;
         try {
-            Scanner sc = new Scanner(file);
+            Scanner sc = new Scanner(file); //one scanner for food and recipe
             Scanner fc = new Scanner(file);
             ArrayList<String> foodList = new ArrayList<>();
             ArrayList<String> recipeList = new ArrayList<>();
@@ -30,7 +30,7 @@ public class FileLoader {
                 if (line.equals("Food Items")) {
                     while (sc.hasNextLine()) {
                         String foodItemLine = sc.nextLine().trim();
-                        if (foodItemLine.equals("Recipes")) {
+                        if (foodItemLine.equals("Recipes")) { //if food scanner detects Recipe, ends food scanner
                             break;
                         }
                         foodList.add(foodItemLine);

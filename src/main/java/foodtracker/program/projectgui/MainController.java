@@ -291,6 +291,24 @@ public class MainController extends Data {
         }
     }
 
+    /**
+     * creates an about window that is opened when clicked on in the menu tabs
+     * displays the info of the application as well as our information
+     */
+    @FXML
+    void about() {
+        // uses the alert object to make an information popup and sets its title and header
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setTitle("About");
+        a.setHeaderText("About FoodTracker");
+        // sets the content to a string containing info on the author and the program
+        a.setContentText("Authors: Maher Suleiman, Muhammad Ali-Shafique, and Darren Lam\n" +
+                "Emails: maher.suleiman@ucalgary.ca, muhammad.shafique1@ucalgary.ca, darren.lam2@ucalgary.ca\n" +
+                "Tracks recipes or individual food items entered in through their respective tabs. \n" +
+                "Select an item through the choice box to modify it or for outputs on the right");
+        a.showAndWait();
+    }
+
     // uses platform.exit() to close out of the program when the quit option is chosen in file
     @FXML
     void quit() {

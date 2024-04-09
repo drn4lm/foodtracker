@@ -138,21 +138,28 @@ public class MainController extends Data {
         }
     }
 
+    /**
+     * Adds an ingredient to a selected recipe in the choicebox
+     * Checks for both the select recipe and add ingredient buttons are selected
+     * Creates an ingredient with the inputs and adds it to the corresponding recipe
+     */
     @FXML
     void addIngredient() {
         if (selectRecipe.isSelected()) {
             Ingredient temp = null;
             String name = selectRecipeItem.getValue();
             if (addIngr.isSelected()) {
+                // makes a new ingredient based on if solid or liquid was selected
                 if (solid.isSelected()) {
                      temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.SOLID);
                 } else if (liquid.isSelected()) {
                      temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.LIQUID);
                 }
+                // searches for the recipe and adds the ingredient once found
                 for (Recipe r: recipes) {
                     if (r.getRecipeName().equals(name)) {
                         r.getIngredients().add(temp);
-                        status2.setText("Successfully added!");
+                        status2.setText("Successfully added!"); // success message
                     }
                 }
             }

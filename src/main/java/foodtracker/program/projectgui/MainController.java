@@ -67,19 +67,24 @@ public class MainController extends Data {
         }
     }
 
+    /**
+     * removes the selected foodItem in the choicebox from the foodItems list
+     * also removes it from the list displayed and the choicebox
+     */
     @FXML
     public void removeFoodItem() {
         if (selectFood.isSelected()) {
             String name = selectFoodItem.getValue();
             choiceThree(name);
             selectFoodItem.getItems().remove(name);
-            status.setText("Successfully removed!");
-            foodItemList.setText(foodItems.toString());
+            status.setText("Successfully removed!"); // success message
+            foodItemList.setText(foodItems.toString()); // updates the visible list
 
-        } else {
+        } else { // error message if called without the button selected
             status.setText("Failed!");
         }
     }
+
 
     @FXML
     public void printCalories() {

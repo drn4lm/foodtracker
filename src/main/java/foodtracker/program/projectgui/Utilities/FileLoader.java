@@ -17,11 +17,11 @@ public class FileLoader {
      * @return data
      */
     public static Data load(File file) {
-        Data data = new Data();
-        String[] foodsTemp = null;
+        Data data = new Data(); //initialize new data
+        String[] foodsTemp = null; //empty string arrays to store contents of .txt
         String[] recipesTemp = null;
         try {
-            Scanner sc = new Scanner(file);
+            Scanner sc = new Scanner(file); //one scanner for food and recipe
             Scanner fc = new Scanner(file);
             ArrayList<String> foodList = new ArrayList<>();
             ArrayList<String> recipeList = new ArrayList<>();
@@ -30,7 +30,7 @@ public class FileLoader {
                 if (line.equals("Food Items")) {
                     while (sc.hasNextLine()) {
                         String foodItemLine = sc.nextLine().trim();
-                        if (foodItemLine.equals("Recipes")) {
+                        if (foodItemLine.equals("Recipes")) { //if food scanner detects Recipe, ends food scanner
                             break;
                         }
                         foodList.add(foodItemLine);
@@ -46,7 +46,7 @@ public class FileLoader {
                     }
                 }
             }
-            foodsTemp = foodList.toArray(new String[0]);
+            foodsTemp = foodList.toArray(new String[0]); //convert arraylists to arrays
             recipesTemp = recipeList.toArray(new String[0]);
 
             fc.close();
@@ -55,17 +55,17 @@ public class FileLoader {
             return null;
         }
         for (int i = 0; i < foodsTemp.length; i++) {
-            String[] foods = foodsTemp[i].split(",\\s*");
-            FoodItem newFood = new FoodItem(foods[0], Integer.parseInt(foods[1]));
+            String[] foods = foodsTemp[i].split(",\\s*"); //get an index from food array and break it down
+            FoodItem newFood = new FoodItem(foods[0], Integer.parseInt(foods[1])); //store each index as a new FoodItem
             Data.getFoodItems().add(newFood);
         }
         for (int z = 0; z < recipesTemp.length; z++) {
-            if (!recipesTemp[z].contains(",")) {
+            if (!recipesTemp[z].contains(",")) { //if line contains "," it is an ingredient
                 ArrayList<Ingredient> ingrList = new ArrayList<>();
                 for (int j = z+1; j < recipesTemp.length; j++) {
-                    while (recipesTemp[j].contains(",")) {
+                    while (recipesTemp[j].contains(",")) { //runs until a non ingredient is detected
                         String[] ingr = recipesTemp[j].split(",\\s*");
-                        if (ingr[2].equals("SOLID")) {
+                        if (ingr[2].equals("SOLID")) { //adds ingredient to arraylist
                             Ingredient newIngr = new Ingredient(ingr[0], Integer.parseInt(ingr[1]), FoodType.SOLID);
                             ingrList.add(newIngr);
                         }
@@ -78,7 +78,7 @@ public class FileLoader {
                         }
                     }
                 }
-                Recipe newRecipe = new Recipe(recipesTemp[z], ingrList);
+                Recipe newRecipe = new Recipe(recipesTemp[z], ingrList); //creates new Recipe
                 Data.getRecipes().add(newRecipe);
             }
         }

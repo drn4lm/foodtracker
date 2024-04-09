@@ -17,8 +17,8 @@ public class FileLoader {
      * @return data
      */
     public static Data load(File file) {
-        Data data = new Data();
-        String[] foodsTemp = null;
+        Data data = new Data(); //initialize new data
+        String[] foodsTemp = null; //empty string arrays to store contents of .txt
         String[] recipesTemp = null;
         try {
             Scanner sc = new Scanner(file);

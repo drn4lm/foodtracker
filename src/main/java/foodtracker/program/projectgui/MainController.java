@@ -7,6 +7,7 @@ import foodtracker.program.projectgui.Utilities.FileLoader;
 import foodtracker.program.projectgui.Utilities.FileSaver;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -272,6 +273,7 @@ public class MainController extends Data {
     void save() {
         FileChooser fc = new FileChooser();
         fc.setTitle("Save txt file");
+        fc.setInitialFileName("file.csv");
         File file = fc.showSaveDialog(new Stage());
         if (file == null) {
             status.setText("No file selected to save to!");

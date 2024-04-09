@@ -188,16 +188,21 @@ public class MainController extends Data {
                     temp = new Ingredient(ingrName2.getText(), Integer.parseInt(ounces.getText()), FoodType.SOLID);
                 } else if (liquid.isSelected()) {
                     temp = new Ingredient(ingrName2.getText(), Integer.parseInt(ounces.getText()), FoodType.LIQUID);
+                } else {
+                    status2.setText("Failed!");
+                    return;
                 }
                 for (Recipe r: recipes) {
                     if (r.getRecipeName().equals(name)) {
                         r.getIngredients().remove(temp);
                         status2.setText("Successfully removed!");
-                        return;
                     }
                 }
+            } else {
                 status2.setText("Failed!");
             }
+        } else {
+            status2.setText("Failed!");
         }
     }
 

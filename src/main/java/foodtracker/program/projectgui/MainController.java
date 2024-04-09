@@ -247,6 +247,15 @@ public class MainController extends Data {
         }
         // uses the fileloader with the file chosen as the parameter, then sets the status to a success message
         FileLoader.load(file);
+        foodItemList.setText(foodItems.toString());
+        selectFoodItem.getItems().removeAll();
+        selectRecipeItem.getItems().removeAll();
+        for (FoodItem I: foodItems) {
+            selectFoodItem.getItems().add(I.getName());
+        }
+        for (Recipe R: recipes) {
+            selectRecipeItem.getItems().add(R.getRecipeName());
+        }
         status2.setText("File loaded!");
     }
 

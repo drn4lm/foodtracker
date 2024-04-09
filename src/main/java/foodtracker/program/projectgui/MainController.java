@@ -95,30 +95,38 @@ public class MainController extends Data {
         status.setText("Success!");
     }
 
+    /**
+     * Uses the same technique as printCalories to display the average calories
+     */
     @FXML
     public void printAvgCalories() {
         foodItemOutput.setText("Average Calories: " + (Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size()));
         status.setText("Success!");
     }
 
+    /**
+     * Changes the calories of the selected food item
+     * only if the radio button is selected and calls the setCalories setter to the input
+     * displays success message when successful
+     */
     @FXML
     public void changeCals() {
         if (selectFood.isSelected()) {
             String name = selectFoodItem.getValue();
-            for (FoodItem I: foodItems) {
+            for (FoodItem I : foodItems) {
                 if (I.getName().equals(name)) {
                     I.setCalories(Integer.parseInt(changeCalories.getText()));
                 }
             }
+            status.setText("Success!");
+            foodItemList.setText(foodItems.toString()); // updates the foodItem in the displayed list with the new calorie amount
         }
-        status.setText("Success!");
-        foodItemList.setText(foodItems.toString());
     }
 
     @FXML
     void addRecipe() {
         if (addRecipe.isSelected()) {
-            Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<Ingredient>());
+            Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<>());
             recipes.add(newRecipe);
             selectRecipeItem.getItems().add(recipeName.getText());
             status2.setText("Success!");

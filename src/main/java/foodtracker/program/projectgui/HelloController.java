@@ -22,7 +22,7 @@ public class HelloController extends Data {
     private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
 
     @FXML
-    private Label status;
+    private Label status, foodItemList;
 
     @FXML
     public void initialize() {
@@ -39,12 +39,12 @@ public class HelloController extends Data {
 
     @FXML
     public void addFood() {
-        System.out.println(addFood.isSelected());
         if (addFood.isSelected()) {
             FoodItem temp = new FoodItem(foodAddItem.getText(), Integer.parseInt(calories.getText()));
             foodItems.add(temp);
             selectFoodItem.getItems().add(temp.getName());
-            status.setText("Success!");
+            status.setText("Successfully added!");
+            foodItemList.setText(foodItems.toString());
         } else {
             status.setText("Failed!");
         }
@@ -55,6 +55,12 @@ public class HelloController extends Data {
         if (selectFood.isSelected()) {
             String name = selectFoodItem.getValue();
             choiceThree(name);
+            selectFoodItem.getItems().remove(name);
+            status.setText("Successfully removed!");
+            foodItemList.setText(foodItems.toString());
+
+        } else {
+            status.setText("Failed!");
         }
     }
 

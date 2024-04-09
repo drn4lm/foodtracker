@@ -47,7 +47,7 @@
                      </font>
                   </Label>
                   <ChoiceBox fx:id="selectFoodItem" layoutX="33.0" layoutY="246.0" prefWidth="150.0" />
-                  <Button layoutX="237.0" layoutY="63.0" mnemonicParsing="false" text="Remove Food Item" />
+                  <Button layoutX="237.0" layoutY="63.0" mnemonicParsing="false" onAction="#removeFoodItem" text="Remove Food Item" />
                   <Label layoutX="254.0" layoutY="30.0" prefHeight="30.0" prefWidth="82.0" text="Options">
                      <font>
                         <Font name="Elephant" size="20.0" />
@@ -67,14 +67,14 @@
                   </Label>
                   <TextField layoutX="220.0" layoutY="219.0" prefHeight="25.0" prefWidth="37.0" />
                   <Button layoutX="269.0" layoutY="219.0" mnemonicParsing="false" text="Change Calories" />
-                  <Label fx:id="status" layoutX="55.0" layoutY="307.0" prefHeight="25.0" prefWidth="83.0" text="Error Message" />
+                  <Label fx:id="status" layoutX="55.0" layoutY="307.0" prefHeight="26.0" prefWidth="147.0" text="Error Message" />
                   <RadioButton fx:id="addFood" layoutX="14.0" layoutY="36.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0">
                      <toggleGroup>
                         <ToggleGroup fx:id="foodItem" />
                      </toggleGroup>
                   </RadioButton>
                   <RadioButton fx:id="selectFood" layoutX="14.0" layoutY="217.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" toggleGroup="$foodItem" />
-                  <Label layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
+                  <Label fx:id="foodItemList" layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
                      <font>
                         <Font name="Elephant" size="15.0" />
                      </font>

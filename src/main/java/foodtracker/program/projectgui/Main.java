@@ -1,3 +1,8 @@
+/**
+ * Code by Maher Suleiman, Muhammad Ali-Shafique, and Darren Lam
+ * T03, April 9th, 2024
+  */
+
 package foodtracker.program.projectgui;
 
 import javafx.application.Application;

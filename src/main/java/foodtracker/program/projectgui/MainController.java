@@ -192,18 +192,20 @@ public class MainController extends Data {
         }
     }
 
-
+    // sets the recipe display to the toString function of the recipes list
     @FXML
     void printIngredients() {
         recipeOutput.setText( recipes.toString());
     }
 
 
+    // sets the recipe display to the least dry function from data
     @FXML
     void leastDry() {
         recipeOutput.setText(choiceNineLeast());
     }
 
+    // sets the recipe display to the most dry function from data
     @FXML
     void mostDry() {
         recipeOutput.setText(choiceNineMost());

@@ -7,9 +7,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.util.ArrayList;
-import static foodtracker.program.projectgui.Program.Data.*;
 
-public class HelloController extends Data {
+public class MainController extends Data {
 
     // variables
     @FXML

@@ -85,7 +85,10 @@ public class MainController extends Data {
         }
     }
 
-
+    /**
+     * Uses the data getTotal function to display the total calories to the application
+     * sets a success message as well
+     */
     @FXML
     public void printCalories() {
         foodItemOutput.setText("Calories: " + Data.getTotal(Data.getFoodItems()));

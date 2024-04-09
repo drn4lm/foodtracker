@@ -186,8 +186,10 @@ public class MainController extends Data {
                     if (r.getRecipeName().equals(name)) {
                         r.getIngredients().remove(temp);
                         status2.setText("Successfully removed!");
+                        return;
                     }
                 }
+                status2.setText("Failed!");
             }
         }
     }

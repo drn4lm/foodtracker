@@ -4,6 +4,7 @@ package foodtracker.program.projectgui;
 import foodtracker.program.projectgui.Objects.*;
 import foodtracker.program.projectgui.Program.Data;
 import foodtracker.program.projectgui.Utilities.FileLoader;
+import foodtracker.program.projectgui.Utilities.FileSaver;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -189,6 +190,30 @@ public class MainController extends Data {
         status2.setText("File loaded!");
     }
 
+    /**
+     * Like the load function, uses a file chooser to choose where ever they want to save it to
+     * checks for the same errors, however calls the FileSaver class' method to write the current data to the filename given
+     */
+    @FXML
+    void save() {
+        FileChooser fc = new FileChooser();
+        fc.setTitle("Save txt file");
+        File file = fc.showSaveDialog(new Stage());
+        if (file == null) {
+            status.setText("No file selected to save to!");
+        }
+        if (file.exists()) {
+            if (!file.isFile()) {
+                status.setText("File " + file.getName() + " is not a file!");
+            }
+        }
+        if(FileSaver.save(file)) {
+            status2.setText("File saved!");
+        }
+        else {
+            status.setText("Error occurred!");
+        }
+    }
 
     // uses platform.exit() to close out of the program when the quit option is chosen in file
     @FXML

@@ -15,6 +15,7 @@ public class FileSaver extends Data {
      * If the above is successful
      * @return true
      */
+
     public static boolean save(File file) {
         try(FileWriter fw = new FileWriter(file)) {
             fw.write("Food Items\n");

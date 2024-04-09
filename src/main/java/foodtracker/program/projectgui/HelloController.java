@@ -153,7 +153,7 @@ public class HelloController extends Data {
 
     @FXML
     void printIngredients() {
-        recipeOutput.setText(recipes.toString());
+        recipeOutput.setText( recipes.toString());
     }
 
     @FXML

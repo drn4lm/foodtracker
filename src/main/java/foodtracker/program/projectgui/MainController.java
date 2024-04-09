@@ -100,8 +100,13 @@ public class MainController extends Data {
      */
     @FXML
     public void printAvgCalories() {
-        foodItemOutput.setText("Average Calories: " + (Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size()));
-        status.setText("Success!");
+        if(foodItems.size() > 0) {
+            foodItemOutput.setText("Average Calories: " + (Data.getTotal(Data.getFoodItems()) / Data.getFoodItems().size()));
+            status.setText("Success!");
+        }
+        else {
+            status2.setText("List of food items is empty!");
+        }
     }
 
     /**

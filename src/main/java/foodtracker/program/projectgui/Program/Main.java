@@ -10,11 +10,11 @@ public class Main {
         if (args.length == 1) { //verifies that the command line argument is 1
             String filename = args[0];
             File file = new File(args[0]);
-            if (!file.exists() || !file.canRead()) {
+            if (!file.exists() || !file.canRead()) { //verifies that the file can be read and exists
                 System.err.println("Can not load from the file " + filename);
                 System.exit(1);
             }
         }
-        Menu.main(null);
+        Menu.main(null); //runs the menu if all conditions are satisfied
     }
 }

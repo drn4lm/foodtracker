@@ -46,7 +46,7 @@ public class FileLoader {
                     }
                 }
             }
-            foodsTemp = foodList.toArray(new String[0]);
+            foodsTemp = foodList.toArray(new String[0]); //convert arraylists to arrays
             recipesTemp = recipeList.toArray(new String[0]);
 
             fc.close();
@@ -55,8 +55,8 @@ public class FileLoader {
             return null;
         }
         for (int i = 0; i < foodsTemp.length; i++) {
-            String[] foods = foodsTemp[i].split(",\\s*");
-            FoodItem newFood = new FoodItem(foods[0], Integer.parseInt(foods[1]));
+            String[] foods = foodsTemp[i].split(",\\s*"); //get an index from food array and break it down
+            FoodItem newFood = new FoodItem(foods[0], Integer.parseInt(foods[1])); //store each index as a new FoodItem
             Data.getFoodItems().add(newFood);
         }
         for (int z = 0; z < recipesTemp.length; z++) {

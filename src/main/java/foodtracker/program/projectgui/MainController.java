@@ -154,6 +154,9 @@ public class MainController extends Data {
                      temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.SOLID);
                 } else if (liquid.isSelected()) {
                      temp = new Ingredient(ingrName.getText(), Integer.parseInt(ounces.getText()), FoodType.LIQUID);
+                } else {
+                    status2.setText("Failed!");
+                    return;
                 }
                 // searches for the recipe and adds the ingredient once found
                 for (Recipe r: recipes) {
@@ -162,7 +165,11 @@ public class MainController extends Data {
                         status2.setText("Successfully added!"); // success message
                     }
                 }
+            } else {
+                status2.setText("Failed!");
             }
+        } else {
+            status2.setText("Failed!");
         }
     }
 

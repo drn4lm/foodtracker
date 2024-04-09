@@ -3,9 +3,14 @@ package foodtracker.program.projectgui;
 // imports
 import foodtracker.program.projectgui.Objects.*;
 import foodtracker.program.projectgui.Program.Data;
+import foodtracker.program.projectgui.Utilities.FileLoader;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
 import java.util.ArrayList;
 
 public class MainController extends Data {
@@ -18,16 +23,10 @@ public class MainController extends Data {
     private TextField foodAddItem, calories, recipeName, ingrName, ounces, changeCalories, ingrName2; //input boxes
 
     @FXML
-    private ChoiceBox<String> selectFoodItem; //drop down menu for fooditems;
+    private ChoiceBox<String> selectFoodItem, selectRecipeItem; //drop down menu for fooditems;
 
     @FXML
-    private ChoiceBox<String> selectRecipeItem;
-
-    @FXML
-    private Label status, foodItemList, foodItemOutput, recipeOutput;
-
-    @FXML
-    private Label status2;
+    private Label status, status2, foodItemList, foodItemOutput, recipeOutput;
 
     @FXML
     public void initialize() {
@@ -164,6 +163,32 @@ public class MainController extends Data {
     void mostDry() {
         recipeOutput.setText(choiceNineMost());
     }
+
+
+    /**
+     * Opens a filechooser to select a file to load, then calls FileLoader to load everything from it
+     */
+    @FXML
+    void load() {
+        // uses the fileChooser object to open a file chooser and sets the title and file name
+        FileChooser fc= new FileChooser();
+        fc.setTitle("Load txt file");
+        File file = fc.showOpenDialog(new Stage());
+        // checks for errors such as no file selected, file not existing, and selection not being a file
+        if (file == null) {
+            status.setText("No file selected to open!");
+        }
+        if (!file.exists()) {
+            status.setText("File doesn't exist!");
+        }
+        if (!file.isFile()) {
+            status.setText("That's not a file!");
+        }
+        // uses the fileloader with the file chosen as the parameter, then sets the status to a success message
+        FileLoader.load(file);
+        status2.setText("File loaded!");
+    }
+
 
     // uses platform.exit() to close out of the program when the quit option is chosen in file
     @FXML

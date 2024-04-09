@@ -25,6 +25,9 @@ public class HelloController extends Data {
     private Label status, foodItemList, foodItemOutput;
 
     @FXML
+    private Label status2;
+
+    @FXML
     public void initialize() {
         ToggleGroup foodSelect = new ToggleGroup();
         ToggleGroup recipeSelect = new ToggleGroup();
@@ -95,6 +98,7 @@ public class HelloController extends Data {
         if (addRecipe.isSelected()) {
             Recipe newRecipe = new Recipe(recipeName.getText(), new ArrayList<Ingredient>());
             recipes.add(newRecipe);
+            status2.setText("Success!");
         }
     }
 

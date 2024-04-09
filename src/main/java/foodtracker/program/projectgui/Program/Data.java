@@ -257,7 +257,8 @@ public class Data {
         }
 
         String highest = Collections.max(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the highest numDry
-        return highest;
+        int amount = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
+        return highest + ": " + amount + " dry";
     }
 
     /**
@@ -280,7 +281,8 @@ public class Data {
         }
 
         String lowest = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the lowest numDry
-        return lowest;
+        int amount = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
+        return lowest + ": " + amount + " dry";
     }
     /**
      * @param minAmount

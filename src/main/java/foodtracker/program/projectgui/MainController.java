@@ -49,15 +49,19 @@ public class MainController extends Data {
         liquid.setToggleGroup(type);
     }
 
-
+    /**
+     * adds a foodItem to the FoodItems list if the radiobutton is selected
+     * if not, sets the status box to an error message
+     * Adds the foodItem to the choicebox to select it for changing data
+     */
     @FXML
     public void addFood() {
         if (addFood.isSelected()) {
-            FoodItem temp = new FoodItem(foodAddItem.getText(), Integer.parseInt(calories.getText()));
+            FoodItem temp = new FoodItem(foodAddItem.getText(), Integer.parseInt(calories.getText())); // creates new FoodItem object with the input boxes
             foodItems.add(temp);
             selectFoodItem.getItems().add(temp.getName());
             status.setText("Successfully added!");
-            foodItemList.setText(foodItems.toString());
+            foodItemList.setText(foodItems.toString()); // updates the list of foodItems with the updated arraylist
         } else {
             status.setText("Failed!");
         }

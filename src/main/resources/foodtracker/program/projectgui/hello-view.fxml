@@ -65,8 +65,8 @@
                         <Font name="Elephant" size="15.0" />
                      </font>
                   </Label>
-                  <TextField layoutX="220.0" layoutY="219.0" prefHeight="25.0" prefWidth="37.0" />
-                  <Button layoutX="269.0" layoutY="219.0" mnemonicParsing="false" text="Change Calories" />
+                  <TextField fx:id="changeCalories" layoutX="220.0" layoutY="219.0" prefHeight="25.0" prefWidth="37.0" />
+                  <Button layoutX="269.0" layoutY="219.0" mnemonicParsing="false" onAction="#changeCals" text="Change Calories" />
                   <Label fx:id="status" layoutX="55.0" layoutY="307.0" prefHeight="26.0" prefWidth="147.0" text="Error Message" />
                   <RadioButton fx:id="addFood" layoutX="14.0" layoutY="36.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0">
                      <toggleGroup>

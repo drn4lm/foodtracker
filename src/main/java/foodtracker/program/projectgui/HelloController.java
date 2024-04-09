@@ -78,7 +78,16 @@ public class HelloController extends Data {
 
     @FXML
     public void changeCals() {
-
+        if (selectFood.isSelected()) {
+            String name = selectFoodItem.getValue();
+            for (FoodItem I: foodItems) {
+                if (I.getName().equals(name)) {
+                    I.setCalories(Integer.parseInt(changeCalories.getText()));
+                }
+            }
+        }
+        status.setText("Success!");
+        foodItemList.setText(foodItems.toString());
     }
 
     @FXML

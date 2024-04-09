@@ -166,6 +166,11 @@ public class MainController extends Data {
         }
     }
 
+    /**
+     * Removes an ingredient from the selected recipe by removing it from the ingredients list
+     * Checks for select recipe again as well as remove ingredient instead
+     * Creates a temporary ingredient that matches the stats of the one requested and removes it from the recipe
+     */
     @FXML
     void removeIngredient() {
         if (selectRecipe.isSelected()) {
@@ -187,10 +192,12 @@ public class MainController extends Data {
         }
     }
 
+
     @FXML
     void printIngredients() {
         recipeOutput.setText( recipes.toString());
     }
+
 
     @FXML
     void leastDry() {

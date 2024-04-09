@@ -25,7 +25,7 @@ public class FoodItem {
 
     @Override
     public String toString() {
-        return (this.getName() + ", " + this.getCalories() + "Cals" + "\n");
+        return (this.getName() + ", " + this.getCalories() + "Cals\n");
     }
     @Override
     public boolean equals(Object other) {

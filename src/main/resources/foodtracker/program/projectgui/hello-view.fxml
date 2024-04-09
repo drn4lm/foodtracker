@@ -74,7 +74,7 @@
                      </toggleGroup>
                   </RadioButton>
                   <RadioButton fx:id="selectFood" layoutX="14.0" layoutY="217.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" toggleGroup="$foodItem" />
-                  <Label fx:id="foodItemList" layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
+                  <Label fx:id="foodItemList" alignment="TOP_LEFT" layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
                      <font>
                         <Font name="Elephant" size="15.0" />
                      </font>

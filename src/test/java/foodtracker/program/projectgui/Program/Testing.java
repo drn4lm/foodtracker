@@ -133,7 +133,14 @@ class Testing {
     }
 
     @Test
-    public void printMinCaloriesFrom3() {
+    public void printAverageCalories() {
+        FoodItem chocolate = new FoodItem("chocolate", 300);
+        FoodItem salt = new FoodItem("salt", 0);
+        FoodItem lettuce = new FoodItem("lettuce", 100);
+
+        int average = Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size());
+
+
         HashMap<String, Integer> foodItems = new HashMap<>();
         foodItems.put("Chocolate", 300);
         foodItems.put("Salt", 0);

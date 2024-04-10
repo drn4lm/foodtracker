@@ -1,26 +1,35 @@
 package foodtracker.program.projectgui.Program;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import static org.junit.jupiter.api.Assertions.*;
+
+import foodtracker.program.projectgui.Objects.FoodItem;
 import org.junit.jupiter.api.Test;
 
 class Testing {
     @Test
     public void testTotal() {
-        HashMap<String, Integer> testFoods = new HashMap<>();
-        testFoods.put("Chips", 170);
-        testFoods.put("Marshmallows", 40);
-        testFoods.put("Hotdog", 200);
-        assertEquals(410, Data.getTotal(testFoods));
+        ArrayList<FoodItem> list = new ArrayList<>();
+        FoodItem chips = new FoodItem("Chips", 170);
+        FoodItem marshmallows = new FoodItem("Marshmallows", 40);
+        FoodItem hotdog = new FoodItem("Hotdog", 200);
+        list.add(chips);
+        list.add(marshmallows);
+        list.add(hotdog);
+        assertEquals(410, Data.getTotal(list));
     }
 
     @Test
     public void testTotalWithZero() {
-        HashMap<String, Integer> testFoods = new HashMap<>();
-        testFoods.put("Chocolate", 300);
-        testFoods.put("Salt", 0);
-        testFoods.put("Lettuce", 100);
-        assertEquals(400, Data.getTotal(testFoods));
+        ArrayList<FoodItem> list = new ArrayList<>();
+        FoodItem chips = new FoodItem("Chips", 170);
+        FoodItem marshmallows = new FoodItem("Marshmallows", 0);
+        FoodItem hotdog = new FoodItem("Hotdog", 200);
+        list.add(chips);
+        list.add(marshmallows);
+        list.add(hotdog);
+        assertEquals(370, Data.getTotal(list));
     }
 
     @Test
@@ -29,7 +38,7 @@ class Testing {
         HashMap<String, Integer> expectedFoods = new HashMap<>();
         expectedFoods.put("Chips", 170);
         FoodItem newFood = new FoodItem("Chips", 170);
-        Data.addFoodItem(newFood);
+        Data.getFoodItems().add(newFood);
         assertEquals(expectedFoods, actualFoods);
     }
     @Test
@@ -37,7 +46,7 @@ class Testing {
         HashMap<String, Integer> actualFoods = new HashMap<>();
         HashMap<String, Integer> expectedFoods = new HashMap<>();
         FoodItem newFood = new FoodItem("Sugar", -1);
-        Data.addFoodItem(newFood);
+        Data.getFoodItems().add(newFood);
         assertEquals(expectedFoods, actualFoods);
     }
 

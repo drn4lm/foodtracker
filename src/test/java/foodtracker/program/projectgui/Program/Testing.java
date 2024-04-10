@@ -98,7 +98,6 @@ class Testing {
 
     @Test
     public void printRecipeList() {
-        ArrayList<Recipe> list = new ArrayList<>();
         ArrayList<Ingredient> temp1 = new ArrayList<>();
         ArrayList<Ingredient> temp2 = new ArrayList<>();
 
@@ -157,12 +156,38 @@ class Testing {
     }
 
     @Test
-    public void printMinCaloriesFrom1() {
-        HashMap<String, Integer> foodItems = new HashMap<>();
-        foodItems.put("Chocolate", 300);
-        String expected = "Food item: Chocolate, Calorie count: 300";
-        String actual = FoodTracker.printMinCalories(foodItems);
-        assertEquals(expected,actual);
+    public void printMostDryRecipe() {
+        ArrayList<Ingredient> temp1 = new ArrayList<>();
+        ArrayList<Ingredient> temp2 = new ArrayList<>();
+
+        Ingredient tomatoSauce = new Ingredient("Tomato Sauce", 5, FoodType.LIQUID);
+        Ingredient meatBalls = new Ingredient("Meat balls", 10, FoodType.SOLID);
+        Ingredient cheese = new Ingredient("Cheese", 2, FoodType.SOLID);
+        temp1.add(tomatoSauce);
+        temp1.add(meatBalls);
+        temp1.add(cheese);
+
+        Ingredient bread = new Ingredient("Bread", 8, FoodType.SOLID);
+        Ingredient ham = new Ingredient("Ham", 5, FoodType.SOLID);
+        Ingredient cheese2 = new Ingredient("Cheese", 5, FoodType.SOLID);
+        temp2.add(bread);
+        temp2.add(ham);
+        temp2.add(cheese2);
+
+        Recipe spaghetti = new Recipe("Spaghetti", temp1);
+        Recipe sandwich = new Recipe("Sandwich", temp2);
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(outputStream);
+        System.setOut(printStream);
+
+        System.out.println(Data.choiceNineMost());
+
+        String output = outputStream.toString();
+
+        String expected = "Sandwich: 3 dry";
+
+        assertEquals(expected,output);
     }
 
     @Test

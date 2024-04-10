@@ -134,20 +134,16 @@ class Testing {
 
     @Test
     public void printAverageCalories() {
-        FoodItem chocolate = new FoodItem("chocolate", 300);
+        FoodItem chocolate = new FoodItem("chocolate", 250);
         FoodItem salt = new FoodItem("salt", 0);
-        FoodItem lettuce = new FoodItem("lettuce", 100);
+        FoodItem lettuce = new FoodItem("lettuce", 50);
+        Data.getFoodItems().add(chocolate);
+        Data.getFoodItems().add(salt);
+        Data.getFoodItems().add(lettuce);
 
-        int average = Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size());
+        int average = Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size();
 
-
-        HashMap<String, Integer> foodItems = new HashMap<>();
-        foodItems.put("Chocolate", 300);
-        foodItems.put("Salt", 0);
-        foodItems.put("Lettuce", 100);
-        String expected = "Food item: Salt, Calorie count: 0";
-        String actual = FoodTracker.printMinCalories(foodItems);
-        assertEquals(expected,actual);
+        assertEquals(100,average);
     }
 
     @Test

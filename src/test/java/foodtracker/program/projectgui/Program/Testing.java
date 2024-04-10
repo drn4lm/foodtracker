@@ -1,0 +1,279 @@
+package foodtracker.program.projectgui.Program;
+
+import java.util.HashMap;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class Testing {
+    @Test
+    public void testTotal() {
+        HashMap<String, Integer> testFoods = new HashMap<>();
+        testFoods.put("Chips", 170);
+        testFoods.put("Marshmallows", 40);
+        testFoods.put("Hotdog", 200);
+        assertEquals(410, Data.getTotal(testFoods));
+    }
+
+    @Test
+    public void testTotalWithZero() {
+        HashMap<String, Integer> testFoods = new HashMap<>();
+        testFoods.put("Chocolate", 300);
+        testFoods.put("Salt", 0);
+        testFoods.put("Lettuce", 100);
+        assertEquals(400, Data.getTotal(testFoods));
+    }
+
+    @Test
+    public void addFoodItem() {
+        HashMap<String, Integer> actualFoods = new HashMap<>();
+        HashMap<String, Integer> expectedFoods = new HashMap<>();
+        expectedFoods.put("Chips", 170);
+        FoodItem newFood = new FoodItem("Chips", 170);
+        Data.addFoodItem(newFood);
+        assertEquals(expectedFoods, actualFoods);
+    }
+    @Test
+    public void addInvalidFoodItem() {
+        HashMap<String, Integer> actualFoods = new HashMap<>();
+        HashMap<String, Integer> expectedFoods = new HashMap<>();
+        FoodItem newFood = new FoodItem("Sugar", -1);
+        Data.addFoodItem(newFood);
+        assertEquals(expectedFoods, actualFoods);
+    }
+
+    @Test
+    public void printFoodList() {
+        HashMap<String, Integer> foodItems = new HashMap<>();
+        foodItems.put("Chocolate", 300);
+        foodItems.put("Salt", 0);
+        foodItems.put("Lettuce", 100);
+        String expected = "Food item: Salt, Calories: 0\nFood item: Lettuce, Calories: 100\nFood item: Chocolate, Calories: 300\n";
+        String actual = Data.printFoodHash(foodItems);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printRecipeList() {
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        HashMap<String,Integer> temp2 = new HashMap<>();
+        temp1.put("Tomato Sauce", 5);
+        temp1.put("Meat balls", 10);
+        temp1.put("Cheese", 2);
+        temp2.put("Bread", 8);
+        temp2.put("Ham", 5);
+        temp2.put("Cheese", 5);
+        recipes.put("Spaghetti", temp1);
+        recipes.put("Sandwich", temp2);
+        String expected = "Recipe name: Sandwich, Ingredients: {Ham=5, Cheese=5, Bread=8}\nRecipe name: Spaghetti, Ingredients: {Meat balls=10, Cheese=2, Tomato Sauce=5}\n";
+        String actual = FoodTracker.printRecipeHash(recipes);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printInvalidList() {
+        String expected = "That's not a valid input!";
+        String actual = FoodTracker.printInvalidHash();
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinCaloriesFrom3() {
+        HashMap<String, Integer> foodItems = new HashMap<>();
+        foodItems.put("Chocolate", 300);
+        foodItems.put("Salt", 0);
+        foodItems.put("Lettuce", 100);
+        String expected = "Food item: Salt, Calorie count: 0";
+        String actual = FoodTracker.printMinCalories(foodItems);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinCaloriesFrom5() {
+        HashMap<String, Integer> foodItems = new HashMap<>();
+        foodItems.put("Chocolate", 300);
+        foodItems.put("Crackers", 50);
+        foodItems.put("Lettuce", 100);
+        foodItems.put("Sandwich", 300);
+        foodItems.put("Bagel", 250);
+        String expected = "Food item: Crackers, Calorie count: 50";
+        String actual = FoodTracker.printMinCalories(foodItems);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinCaloriesFrom1() {
+        HashMap<String, Integer> foodItems = new HashMap<>();
+        foodItems.put("Chocolate", 300);
+        String expected = "Food item: Chocolate, Calorie count: 300";
+        String actual = FoodTracker.printMinCalories(foodItems);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinIngredientsFrom3() {
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        HashMap<String,Integer> temp2 = new HashMap<>();
+        HashMap<String,Integer> temp3 = new HashMap<>();
+        temp1.put("Tomato Sauce", 5);
+        temp1.put("Meat balls", 10);
+        temp1.put("Cheese", 2);
+        temp2.put("Bread", 8);
+        temp2.put("Ham", 5);
+        temp2.put("Cheese", 5);
+        temp2.put("Lettuce", 4);
+        temp3.put("Crackers", 2);
+        temp3.put("Marshmallows", 2);
+        recipes.put("Spaghetti", temp1);
+        recipes.put("Sandwich", temp2);
+        recipes.put("Smores", temp3);
+        String expected = "Recipe name: Smores, Number of ingredients: 2";
+        String actual = FoodTracker.printMinIngredients(recipes);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinIngredientsWithDuplicates() {
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        HashMap<String,Integer> temp2 = new HashMap<>();
+        temp1.put("Tomato Sauce", 5);
+        temp1.put("Meat balls", 10);
+        temp1.put("Cheese", 2);
+        temp2.put("Bread", 8);
+        temp2.put("Ham", 5);
+        temp2.put("Cheese", 5);
+        recipes.put("Spaghetti", temp1);
+        recipes.put("Sandwich", temp2);
+        String expected = "Recipe name: Sandwich, Number of ingredients: 3";
+        String actual = FoodTracker.printMinIngredients(recipes);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void printMinIngredientsFrom1() {
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        temp1.put("Secret sauce", 500);
+        temp1.put("Zebra teeth", 1000);
+        temp1.put("Frog eyes", 250);
+        temp1.put("Scorpions", 300);
+        temp1.put("Car battery acid", 200);
+        temp1.put("Toe nails", 100);
+        recipes.put("Forbidden stew", temp1);
+        String expected = "Recipe name: Forbidden stew, Number of ingredients: 6";
+        String actual = FoodTracker.printMinIngredients(recipes);
+        assertEquals(expected,actual);
+    }
+
+    @Test
+    public void removeValidFoodItem() { //testing a food item that can be removed
+        HashMap<String,Integer> actual = new HashMap<>();
+        HashMap<String,Integer> expected = new HashMap<>();
+        actual.put("pizza", 1000);
+        actual.put("burger",500);
+        expected.put("pizza", 1000);
+        String foodItemRemove = "burger";
+        actual = FoodTracker.choiceThree(actual, foodItemRemove);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void removeInvalidFoodItem() { //testing a food item that cannot be removed
+        HashMap<String,Integer> actual = new HashMap<>();
+        HashMap<String,Integer> expected = new HashMap<>();
+        actual.put("pizza", 1000);
+        actual.put("burger",500);
+        expected.put("pizza", 1000);
+        expected.put("burger",500);
+        String foodItemRemove = "ravioli";
+        actual = FoodTracker.choiceThree(actual, foodItemRemove);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void changeItemAmountValid() { //change a valid item in a recipe
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp = new HashMap<>();
+        temp.put("dough", 5);
+        temp.put("cheese",3);
+        temp.put("sauce",2);
+        recipes.put("pizza", temp);
+        String recipeName = "pizza";
+        String itemName = "cheese";
+        int itemAmnt = 4;
+        HashMap<String, HashMap<String, Integer>> expected = new HashMap<>();
+        temp.put("cheese", 4);
+        expected.put("pizza", temp);
+        assertEquals(expected, FoodTracker.choiceFive(recipes, recipeName, itemName, itemAmnt));
+    }
+
+    @Test
+    public void changeItemAmountInvalidRecipe() { //change the items of an invalid recipe
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp = new HashMap<>();
+        temp.put("dough", 5);
+        temp.put("cheese",3);
+        temp.put("sauce",2);
+        recipes.put("pizza", temp);
+        String recipeName = "burger";
+        String itemName = "cheese";
+        int itemAmnt = 4;
+        HashMap<String, HashMap<String, Integer>> expected = new HashMap<>(); //expected should now be the same as recipes
+        expected.put("pizza", temp);
+        assertEquals(expected, FoodTracker.choiceFive(recipes, recipeName, itemName, itemAmnt));
+    }
+
+    @Test
+    public void changeItemAmountInvalidItem() { //the item given by the user in invalid, so recipes should remain the same
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp = new HashMap<>();
+        temp.put("dough", 5);
+        temp.put("cheese",3);
+        temp.put("sauce",2);
+        recipes.put("pizza", temp);
+        String recipeName = "pizza";
+        String itemName = "salt";
+        int itemAmnt = 4;
+        HashMap<String, HashMap<String, Integer>> expected = new HashMap<>(); //expected should now be the same as recipes
+        expected.put("pizza", temp);
+        assertEquals(expected, FoodTracker.choiceFive(recipes, recipeName, itemName, itemAmnt));
+    }
+
+    @Test
+    public void addTwoItemsToValidRecipe() { //adding two items to a recipe
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        String itemName = ""; //blank string in case user chooses remove
+        temp1.put("buns", 2);
+        temp1.put("patty",1);
+        recipes.put("burger",temp1); //create recipes
+        String userChoice = "add"; //users input for choice of adding or removing
+        HashMap<String,Integer> temp2 = new HashMap<>(); //this map contains items to add
+        temp2.put("lettuce",1);
+        temp2.put("mayo",1);
+        HashMap<String,Integer> temp3 = new HashMap<>(); //used to create expected hashmap
+        temp3.putAll(temp1);
+        temp3.putAll(temp2);
+        HashMap<String, HashMap<String, Integer>> expected = new HashMap<>();
+        expected.put("burger",temp3);
+        assertEquals(expected, FoodTracker.choiceFour(recipes, userChoice, "burger", temp2, itemName));
+    }
+
+    @Test
+    public void RemoveItemPatty() { //removing patty from burger
+        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
+        HashMap<String,Integer> temp1 = new HashMap<>();
+        String itemName = "patty"; //user wants to remove patty
+        temp1.put("buns", 2);
+        temp1.put("patty",1);
+        recipes.put("burger",temp1); //create recipes
+        String userChoice = "remove"; //users input for choice of adding or removing
+        HashMap<String,Integer> temp2 = new HashMap<>(); //used to create expected hashmap
+        temp1.remove("patty");
+        HashMap<String, HashMap<String, Integer>> expected = new HashMap<>();
+        expected.put("burger",temp1);
+        assertEquals(expected, FoodTracker.choiceFour(recipes, userChoice, "burger", temp2, itemName));
+    }
+}

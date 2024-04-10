@@ -7,6 +7,9 @@ import java.util.HashMap;
 import static org.junit.jupiter.api.Assertions.*;
 
 import foodtracker.program.projectgui.Objects.FoodItem;
+import foodtracker.program.projectgui.Objects.FoodType;
+import foodtracker.program.projectgui.Objects.Ingredient;
+import foodtracker.program.projectgui.Objects.Recipe;
 import org.junit.jupiter.api.Test;
 
 class Testing {
@@ -75,24 +78,42 @@ class Testing {
 
     @Test
     public void printRecipeList() {
-        HashMap<String, HashMap<String, Integer>> recipes = new HashMap<>();
-        HashMap<String,Integer> temp1 = new HashMap<>();
-        HashMap<String,Integer> temp2 = new HashMap<>();
-        temp1.put("Tomato Sauce", 5);
-        temp1.put("Meat balls", 10);
-        temp1.put("Cheese", 2);
-        temp2.put("Bread", 8);
-        temp2.put("Ham", 5);
-        temp2.put("Cheese", 5);
-        recipes.put("Spaghetti", temp1);
-        recipes.put("Sandwich", temp2);
+        ArrayList<Recipe> list = new ArrayList<>();
+        ArrayList<Ingredient> temp1 = new ArrayList<>();
+        ArrayList<Ingredient> temp2 = new ArrayList<>();
+
+        Ingredient tomatoSauce = new Ingredient("Tomato Sauce", 5, FoodType.LIQUID);
+        Ingredient meatBalls = new Ingredient("Meat balls", 10, FoodType.SOLID);
+        Ingredient cheese = new Ingredient("Cheese", 2, FoodType.SOLID);
+        temp1.add(tomatoSauce);
+        temp1.add(meatBalls);
+        temp1.add(cheese);
+
+        Ingredient bread = new Ingredient("Bread", 8, FoodType.SOLID);
+        Ingredient ham = new Ingredient("Ham", 5, FoodType.SOLID);
+        Ingredient cheese2 = new Ingredient("Cheese", 5, FoodType.SOLID);
+        temp2.add(bread);
+        temp2.add(ham);
+        temp2.add(cheese2);
+
+        Recipe spaghetti = new Recipe("Spaghetti", temp1);
+        Recipe sandwich = new Recipe("Sandwich", temp2);
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(outputStream);
+        System.setOut(printStream);
+        for(Recipe r: Data.getRecipes()) {
+            System.out.println(r.toString());
+        }
+        String output = outputStream.toString();
+
         String expected = "Recipe name: Sandwich, Ingredients: {Ham=5, Cheese=5, Bread=8}\nRecipe name: Spaghetti, Ingredients: {Meat balls=10, Cheese=2, Tomato Sauce=5}\n";
-        String actual = FoodTracker.printRecipeHash(recipes);
-        assertEquals(expected,actual);
+
+        assertEquals(expected,output);
     }
 
     @Test
-    public void printInvalidList() {
+    public void printInvalid() {
         String expected = "That's not a valid input!";
         String actual = FoodTracker.printInvalidHash();
         assertEquals(expected,actual);

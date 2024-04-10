@@ -1,5 +1,7 @@
 package foodtracker.program.projectgui.Program;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,13 +54,23 @@ class Testing {
 
     @Test
     public void printFoodList() {
-        HashMap<String, Integer> foodItems = new HashMap<>();
-        foodItems.put("Chocolate", 300);
-        foodItems.put("Salt", 0);
-        foodItems.put("Lettuce", 100);
-        String expected = "Food item: Salt, Calories: 0\nFood item: Lettuce, Calories: 100\nFood item: Chocolate, Calories: 300\n";
-        String actual = Data.printFoodHash(foodItems);
-        assertEquals(expected,actual);
+        ArrayList<FoodItem> list = new ArrayList<>();
+        FoodItem chocolate = new FoodItem("chocolate", 300);
+        FoodItem salt = new FoodItem("salt", 0);
+        FoodItem lettuce = new FoodItem("lettuce", 100);
+        list.add(chocolate);
+        list.add(salt);
+        list.add(lettuce);
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(outputStream);
+        System.setOut(printStream);
+        for(FoodItem f: Data.getFoodItems()) {
+            System.out.println(f.toString());
+        }
+        String output = outputStream.toString();
+        String expected = "Food item: salt, Calories: 0\nFood item: lettuce, Calories: 100\nFood item: chocolate, Calories: 300\n";
+
+        assertEquals(expected,output);
     }
 
     @Test

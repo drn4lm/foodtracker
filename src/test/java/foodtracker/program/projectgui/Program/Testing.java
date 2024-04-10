@@ -13,6 +13,7 @@ import foodtracker.program.projectgui.Objects.Recipe;
 import org.junit.jupiter.api.Test;
 
 class Testing {
+
     @Test
     public void testTotal() {
         ArrayList<FoodItem> list = new ArrayList<>();

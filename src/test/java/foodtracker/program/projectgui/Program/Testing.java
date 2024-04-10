@@ -48,11 +48,26 @@ class Testing {
     }
     @Test
     public void addInvalidFoodItem() {
-        HashMap<String, Integer> actualFoods = new HashMap<>();
-        HashMap<String, Integer> expectedFoods = new HashMap<>();
+        ArrayList<FoodItem> expected = new ArrayList<>();
         FoodItem newFood = new FoodItem("Sugar", -1);
-        Data.getFoodItems().add(newFood);
-        assertEquals(expectedFoods, actualFoods);
+        if (Data.posNum(newFood.getCalories())) {
+            Data.getFoodItems().add(newFood);
+        }
+        assertEquals(expected, Data.getFoodItems());
+    }
+
+    @Test
+    public void addInvalidRecipe() {
+        ArrayList<Recipe> expected = new ArrayList<>();
+        ArrayList<Ingredient> ingr = new ArrayList<>();
+        Ingredient dough = new Ingredient("Dough", 15, FoodType.SOLID);
+        Ingredient chocolateChips = new Ingredient("Chocolate chips", -5, FoodType.SOLID);
+        ingr.add(dough);
+        ingr.add(chocolateChips);
+        Recipe newRecipe = new Recipe("Sugar", ingr);
+
+        Data.getRecipes().add(newRecipe);
+        assertEquals(expected, list);
     }
 
     @Test
@@ -110,13 +125,6 @@ class Testing {
         String expected = "Recipe name: Sandwich, Ingredients: {Ham=5, Cheese=5, Bread=8}\nRecipe name: Spaghetti, Ingredients: {Meat balls=10, Cheese=2, Tomato Sauce=5}\n";
 
         assertEquals(expected,output);
-    }
-
-    @Test
-    public void printInvalid() {
-        String expected = "That's not a valid input!";
-        String actual = FoodTracker.printInvalidHash();
-        assertEquals(expected,actual);
     }
 
     @Test

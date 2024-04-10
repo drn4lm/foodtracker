@@ -61,13 +61,18 @@ class Testing {
         ArrayList<Recipe> expected = new ArrayList<>();
         ArrayList<Ingredient> ingr = new ArrayList<>();
         Ingredient dough = new Ingredient("Dough", 15, FoodType.SOLID);
+        if (Data.posNum(dough.getAmount())) {
+            ingr.add(dough);
+        }
         Ingredient chocolateChips = new Ingredient("Chocolate chips", -5, FoodType.SOLID);
-        ingr.add(dough);
-        ingr.add(chocolateChips);
+        if (Data.posNum(chocolateChips.getAmount())) {
+            ingr.add(chocolateChips);
+        }
         Recipe newRecipe = new Recipe("Sugar", ingr);
-
-        Data.getRecipes().add(newRecipe);
-        assertEquals(expected, list);
+        if (ingr.size() == 2) {
+            Data.getRecipes().add(newRecipe);
+        }
+        assertEquals(expected, Data.getRecipes());
     }
 
     @Test

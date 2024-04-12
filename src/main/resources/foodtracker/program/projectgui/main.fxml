@@ -80,11 +80,7 @@
                            </toggleGroup>
                         </RadioButton>
                         <RadioButton fx:id="selectFood" layoutX="14.0" layoutY="217.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" toggleGroup="$foodItem" />
-                        <Label fx:id="foodItemList" alignment="TOP_LEFT" layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0">
-                           <font>
-                              <Font name="Elephant" size="15.0" />
-                           </font>
-                        </Label>
+                        <Label fx:id="foodItemList" alignment="TOP_LEFT" layoutX="396.0" layoutY="60.0" prefHeight="272.0" prefWidth="197.0" />
                      </children>
                   </AnchorPane>
                </content>
@@ -164,7 +160,7 @@
                                     <Button layoutX="240.0" layoutY="158.0" mnemonicParsing="false" onAction="#mostDry" prefHeight="25.0" prefWidth="140.0" text="Print Most Dry Recipe" wrapText="true" />
                                     <Label fx:id="recipeOutput" alignment="TOP_LEFT" layoutX="226.0" layoutY="199.0" prefHeight="131.0" prefWidth="169.0">
                                        <font>
-                                          <Font name="Elephant" size="18.0" />
+                                          <Font size="8.0" />
                                        </font>
                                     </Label>
                                     <RadioButton fx:id="addIngr" layoutX="6.0" layoutY="43.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="15.0" />

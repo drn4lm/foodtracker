@@ -60,17 +60,17 @@ public class FoodItem { //fooditem object class
             return true;
         }
 
-        if (other == null) {
+        if (other == null) { //if the other object is null, return false
             return false;
         }
 
-        if (this.getClass() != other.getClass()) { //if the other object is not a FoodItem
+        if (this.getClass() != other.getClass()) { //if the other object is not a FoodItem, return false
             return false;
         }
 
-        FoodItem foodOther = (FoodItem) other;
+        FoodItem foodOther = (FoodItem) other; //cast other to foodItem
 
-        return Objects.equals(this.Name, foodOther.Name) && Objects.equals(this.Calories, foodOther.Calories);
+        return Objects.equals(this.Name, foodOther.Name) && Objects.equals(this.Calories, foodOther.Calories); //return whether they are equal or not
     }
 
     /**

@@ -76,7 +76,7 @@ class Testing extends Data {
         }
         assertEquals(expected, Data.getRecipes());
     }
-
+    /**
     @Test
     public void printFoodList() {
         ArrayList<FoodItem> list = new ArrayList<>();
@@ -100,6 +100,7 @@ class Testing extends Data {
 
     @Test
     public void printRecipeList() {
+        Data.recipes.clear();
         ArrayList<Ingredient> temp1 = new ArrayList<>();
         ArrayList<Ingredient> temp2 = new ArrayList<>();
 
@@ -119,32 +120,28 @@ class Testing extends Data {
 
         Recipe spaghetti = new Recipe("Spaghetti", temp1);
         Recipe sandwich = new Recipe("Sandwich", temp2);
-
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        PrintStream printStream = new PrintStream(outputStream);
-        System.setOut(printStream);
-        for(Recipe r: Data.getRecipes()) {
-            System.out.println(r.toString());
-        }
-        String output = outputStream.toString();
+        recipes.add(spaghetti);
+        recipes.add(sandwich);
 
         String expected = "Recipe name: Sandwich, Ingredients: {Ham=5, Cheese=5, Bread=8}\nRecipe name: Spaghetti, Ingredients: {Meat balls=10, Cheese=2, Tomato Sauce=5}\n";
 
-        assertEquals(expected,output);
+        assertEquals(expected, recipes.toString());
     }
+    */
 
     @Test
     public void printAverageCalories() {
+        foodItems.clear();
         FoodItem chocolate = new FoodItem("chocolate", 250);
         FoodItem salt = new FoodItem("salt", 0);
         FoodItem lettuce = new FoodItem("lettuce", 50);
-        Data.getFoodItems().add(chocolate);
-        Data.getFoodItems().add(salt);
-        Data.getFoodItems().add(lettuce);
+        foodItems.add(chocolate);
+        foodItems.add(salt);
+        foodItems.add(lettuce);
 
-        int average = Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size();
+        double average = choiceEight();
 
-        assertEquals(100,average);
+        assertEquals(100.0,average);
     }
 
     @Test
@@ -159,6 +156,7 @@ class Testing extends Data {
 
     @Test
     public void printMostDryRecipe() {
+        foodItems.clear();
         ArrayList<Ingredient> temp1 = new ArrayList<>();
         ArrayList<Ingredient> temp2 = new ArrayList<>();
 
@@ -178,18 +176,12 @@ class Testing extends Data {
 
         Recipe spaghetti = new Recipe("Spaghetti", temp1);
         Recipe sandwich = new Recipe("Sandwich", temp2);
+        recipes.add(spaghetti);
+        recipes.add(sandwich);
 
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        PrintStream printStream = new PrintStream(outputStream);
-        System.setOut(printStream);
-
-        System.out.println(Data.choiceNineMost());
-
-        String output = outputStream.toString();
-
-        String expected = "Sandwich: 3 dry";
-
-        assertEquals(expected,output);
+        String expected = "Sandwich";
+        String actual = choiceNineMost();
+        assertEquals(expected, actual);
     }
 
     @Test

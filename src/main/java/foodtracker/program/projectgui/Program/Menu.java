@@ -121,7 +121,7 @@ public class Menu {
             }
 
             else if(choice == 8) {
-                System.out.println("The average calories per food item is " + (Data.getTotal(Data.getFoodItems())/Data.getFoodItems().size()));
+                System.out.println("The average calories per food item is " + Data.choiceEight());
             }
 
             else if (choice == 9) { // choosing option 9

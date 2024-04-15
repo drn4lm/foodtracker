@@ -245,6 +245,14 @@ public class Data {
         }
     }
 
+    public static double choiceEight() {
+        if (getTotal(foodItems) == 0) {
+            return 0;
+        } else {
+            return ((double)getTotal(foodItems)/foodItems.size());
+        }
+    }
+
     /**
      * Scans through the recipe arraylist and ingredient arraylist
      * Counts how many dry ingredients are in each recipe
@@ -253,8 +261,8 @@ public class Data {
      */
     public static String choiceNineMost() {
         HashMap<String, Integer> dryIngredient= new HashMap<>(); //create a new ingredient arraylist for dry ingredients
+        int numDry = 0; //amount of dry ingredients
         for (int i = 0; i < recipes.size(); i++) {
-            int numDry = 0; //amount of dry ingredients
             ArrayList<Ingredient> temp = recipes.get(i).getIngredients();
            for (int j = 0; j < temp.size(); j++) {
                if (temp.get(j).getType() == FoodType.SOLID) {
@@ -262,6 +270,7 @@ public class Data {
                }
            }
            dryIngredient.put(recipes.get(i).getRecipeName(), numDry); //adds the ingredients into dry ingredients arraylist
+            numDry = 0;
         }
 
         String highest = Collections.max(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the highest numDry
@@ -276,20 +285,21 @@ public class Data {
      * Finds the recipe with the least dry ingredients
      */
     public static String choiceNineLeast() {
-        HashMap<String, Integer> dryIngredient= new HashMap<>();
+        HashMap<String, Integer> wetIngredient= new HashMap<>();
+        int numWet = 0;
         for (int i = 0; i < recipes.size(); i++) {
-            int numDry = 0;
             ArrayList<Ingredient> temp = recipes.get(i).getIngredients();
             for (int j = 0; j < temp.size(); j++) {
-                if (temp.get(j).getType() == FoodType.SOLID) {
-                    numDry++;
+                if (temp.get(j).getType() == FoodType.LIQUID) {
+                    numWet++;
                 }
             }
-            dryIngredient.put(recipes.get(i).getRecipeName(), numDry);
+            wetIngredient.put(recipes.get(i).getRecipeName(), numWet);
+            numWet = 0;
         }
 
-        String lowest = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the lowest numDry
-        int amount = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
+        String lowest = Collections.min(wetIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the lowest numDry
+        int amount = Collections.min(wetIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
         return lowest;
     }
     /**

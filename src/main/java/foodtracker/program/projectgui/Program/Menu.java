@@ -52,8 +52,8 @@ public class Menu {
                 String foodName = scan.next();
                 System.out.println("And how many calories does the item have? (must be positive number)");
                 int calAmount = scan.nextInt();
+                FoodItem newItem = new FoodItem(foodName, calAmount);
                 if(Data.posNum(calAmount)) {
-                    FoodItem newItem = new FoodItem(foodName, calAmount);
                     Boolean itemExists = false;
                     for(FoodItem f: Data.getFoodItems()) {
                         if(f.equals(newItem)) {
@@ -62,7 +62,7 @@ public class Menu {
                         }
                     }
                     if(!itemExists) {
-                        Data.getFoodItems().add(newItem);
+                        Data.choiceOne(newItem);
                     }
                 }
             }

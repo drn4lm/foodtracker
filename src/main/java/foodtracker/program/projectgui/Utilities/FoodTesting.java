@@ -5,7 +5,7 @@ import foodtracker.program.projectgui.Objects.*;
 import foodtracker.program.projectgui.Program.Data;
 import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.*;
+ import static org.junit.jupiter.api.Assertions.*;
 
 public class FoodTesting extends Data {
     @Test

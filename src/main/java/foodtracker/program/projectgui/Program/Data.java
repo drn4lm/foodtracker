@@ -47,6 +47,14 @@ public class Data {
         return false;
     }
 
+    /**
+     * Add a foodItem
+     * @param item item to add
+     */
+    public static void choiceOne(FoodItem item) {
+        foodItems.add(item);
+    }
+
     public static void choiceTwo() {
         /**
          * Asks for the name of the recipe and the number of ingredients
@@ -258,7 +266,7 @@ public class Data {
 
         String highest = Collections.max(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the highest numDry
         int amount = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
-        return highest + ": " + amount + " dry";
+        return highest;
     }
 
     /**
@@ -282,7 +290,7 @@ public class Data {
 
         String lowest = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getKey(); //finds the recipe with the lowest numDry
         int amount = Collections.min(dryIngredient.entrySet(), Map.Entry.comparingByValue()).getValue();
-        return lowest + ": " + amount + " dry";
+        return lowest;
     }
     /**
      * @param minAmount

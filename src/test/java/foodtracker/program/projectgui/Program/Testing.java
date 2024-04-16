@@ -1,16 +1,14 @@
 package foodtracker.program.projectgui.Program;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import static org.junit.jupiter.api.Assertions.*;
-
 import foodtracker.program.projectgui.Objects.FoodItem;
 import foodtracker.program.projectgui.Objects.FoodType;
 import foodtracker.program.projectgui.Objects.Ingredient;
 import foodtracker.program.projectgui.Objects.Recipe;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class Testing extends Data {
 
@@ -76,58 +74,7 @@ class Testing extends Data {
         }
         assertEquals(expected, Data.getRecipes());
     }
-    /**
-    @Test
-    public void printFoodList() {
-        ArrayList<FoodItem> list = new ArrayList<>();
-        FoodItem chocolate = new FoodItem("chocolate", 300);
-        FoodItem salt = new FoodItem("salt", 0);
-        FoodItem lettuce = new FoodItem("lettuce", 100);
-        list.add(chocolate);
-        list.add(salt);
-        list.add(lettuce);
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        PrintStream printStream = new PrintStream(outputStream);
-        System.setOut(printStream);
-        for(FoodItem f: Data.getFoodItems()) {
-            System.out.println(f.toString());
-        }
-        String output = outputStream.toString();
-        String expected = "Food item: salt, Calories: 0\nFood item: lettuce, Calories: 100\nFood item: chocolate, Calories: 300\n";
 
-        assertEquals(expected,output);
-    }
-
-    @Test
-    public void printRecipeList() {
-        Data.recipes.clear();
-        ArrayList<Ingredient> temp1 = new ArrayList<>();
-        ArrayList<Ingredient> temp2 = new ArrayList<>();
-
-        Ingredient tomatoSauce = new Ingredient("Tomato Sauce", 5, FoodType.LIQUID);
-        Ingredient meatBalls = new Ingredient("Meat balls", 10, FoodType.SOLID);
-        Ingredient cheese = new Ingredient("Cheese", 2, FoodType.SOLID);
-        temp1.add(tomatoSauce);
-        temp1.add(meatBalls);
-        temp1.add(cheese);
-
-        Ingredient bread = new Ingredient("Bread", 8, FoodType.SOLID);
-        Ingredient ham = new Ingredient("Ham", 5, FoodType.SOLID);
-        Ingredient cheese2 = new Ingredient("Cheese", 5, FoodType.SOLID);
-        temp2.add(bread);
-        temp2.add(ham);
-        temp2.add(cheese2);
-
-        Recipe spaghetti = new Recipe("Spaghetti", temp1);
-        Recipe sandwich = new Recipe("Sandwich", temp2);
-        recipes.add(spaghetti);
-        recipes.add(sandwich);
-
-        String expected = "Recipe name: Sandwich, Ingredients: {Ham=5, Cheese=5, Bread=8}\nRecipe name: Spaghetti, Ingredients: {Meat balls=10, Cheese=2, Tomato Sauce=5}\n";
-
-        assertEquals(expected, recipes.toString());
-    }
-    */
 
     @Test
     public void printAverageCalories() {

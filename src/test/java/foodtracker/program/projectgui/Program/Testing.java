@@ -269,4 +269,5 @@ class Testing extends Data {
         FoodItem newItem2 = new FoodItem("pizza", 1000);
         assertTrue(newItem.equals(newItem2));
     }
+
 }
